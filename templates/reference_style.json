@@ -1,0 +1,106 @@
+{
+  "version": "1.0",
+  "source_video": "AF_09-M6_(1).mp4",
+  "duration": 52.42,
+  "analyzed_at": "2026-07-01T10:18:50.478Z",
+  "colorGrade": {
+    "warmth": "warm",
+    "brightness": "normal",
+    "saturation": "normal",
+    "contrast": "normal",
+    "preset": "food",
+    "cssFilter": "brightness(1) contrast(1) saturate(1.1) sepia(0.07)",
+    "ffmpegFilters": "eq=contrast=1:brightness=0.00:saturation=1.1,unsharp=5:5:0.8:5:5:0"
+  },
+  "textStyle": {
+    "dominant": "info",
+    "primaryColor": "#000000",
+    "secondaryColor": "#B22222",
+    "fontStyle": "normal-sans",
+    "defaultPosition": "center",
+    "hasStroke": false,
+    "hasBackground": false,
+    "animation": "spring-scale"
+  },
+  "textSegments": [
+    {
+      "timestamp_start": 2,
+      "timestamp_end": 4,
+      "text": "NOTE\n1. WITHOUT ANY\nIDENTIFICATION OR\nID\n2. NO ROUNDS TO\nLEAVE RANGE GATE",
+      "style": {
+        "content": "NOTE\n1. WITHOUT ANY\nIDENTIFICATION OR\nID\n2. NO ROUNDS TO\nLEAVE RANGE GATE",
+        "position": "lower-third",
+        "fontStyle": "normal-sans",
+        "primaryColor": "#000000",
+        "secondaryColor": null,
+        "hasBackground": false,
+        "hasStroke": false
+      }
+    },
+    {
+      "timestamp_start": 12,
+      "timestamp_end": 14,
+      "text": "MY LORD MY GOD\nST. THOMAS MOUNT\nNATIONAL SHRINE",
+      "style": {
+        "content": "MY LORD MY GOD\nST. THOMAS MOUNT\nNATIONAL SHRINE",
+        "position": "center",
+        "fontStyle": "normal-sans",
+        "primaryColor": "#FFFFFF",
+        "secondaryColor": "#B22222",
+        "hasBackground": false,
+        "hasStroke": false
+      }
+    },
+    {
+      "timestamp_start": 16,
+      "timestamp_end": 18,
+      "text": "International and Olympic Sports",
+      "style": {
+        "content": "International and Olympic Sports",
+        "position": "center",
+        "fontStyle": "bold-sans",
+        "primaryColor": "#FFFFFF",
+        "secondaryColor": null,
+        "hasBackground": false,
+        "hasStroke": false
+      }
+    },
+    {
+      "timestamp_start": 40,
+      "timestamp_end": 42,
+      "text": "Mind calmness",
+      "style": {
+        "content": "Mind calmness",
+        "position": "upper-third",
+        "fontStyle": "normal-sans",
+        "primaryColor": "#FFFFFF",
+        "secondaryColor": null,
+        "hasBackground": false,
+        "hasStroke": false
+      }
+    },
+    {
+      "timestamp_start": 48,
+      "timestamp_end": 52.42,
+      "text": "Ready to take your best shot?\nJoin the legacy today",
+      "style": {
+        "content": "Ready to take your best shot?\nJoin the legacy today",
+        "position": "center",
+        "fontStyle": "bold-sans",
+        "primaryColor": "#FFFFFF",
+        "secondaryColor": null,
+        "hasBackground": false,
+        "hasStroke": false
+      }
+    }
+  ],
+  "transitions": {
+    "style": "cut",
+    "durationFrames": 6,
+    "color": "#000000"
+  },
+  "effects": {
+    "vignette": false,
+    "grain": false
+  }
+}

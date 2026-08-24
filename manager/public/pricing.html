@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReelNex — Pricing</title>
+<style>
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --card: #1a1a24; --border: #2a2a38;
+    --accent: #ffe500; --text: #f0f0f0; --muted: #6b6b88;
+    --success: #22c55e; --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; min-height: 100vh; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px; border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.95); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 20px; font-weight: 800; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+  main { max-width: 980px; margin: 0 auto; padding: 60px 20px 100px; text-align: center; }
+  h1 { font-size: 42px; font-weight: 800; line-height: 1.1; margin-bottom: 14px; }
+  h1 em { color: var(--accent); font-style: normal; }
+  .tagline { font-size: 17px; color: var(--muted); margin-bottom: 18px; }
+  .offer-banner {
+    display: inline-block; background: rgba(255,229,0,0.1); border: 1px solid rgba(255,229,0,0.3);
+    color: var(--accent); border-radius: 100px; padding: 8px 22px; font-size: 13px; font-weight: 700;
+    margin-bottom: 52px; letter-spacing: 0.5px;
+  }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 60px; }
+  @media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
+
+  .plan-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 32px 28px; text-align: left;
+    display: flex; flex-direction: column; position: relative; transition: transform .2s;
+  }
+  .plan-card:hover { transform: translateY(-4px); }
+  .plan-card.popular {
+    border-color: var(--accent); background: linear-gradient(160deg,#1a1a24 60%,rgba(255,229,0,0.05));
+  }
+  .popular-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #000; font-size: 11px; font-weight: 800;
+    padding: 4px 14px; border-radius: 100px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .plan-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 10px; }
+  .plan-price { font-size: 44px; font-weight: 900; color: var(--text); margin-bottom: 4px; line-height: 1; }
+  .plan-price sup { font-size: 22px; font-weight: 700; vertical-align: top; margin-top: 6px; }
+  .plan-per { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .plan-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .plan-features { list-style: none; padding: 0; margin-bottom: 30px; flex: 1; }
+  .plan-features li {
+    padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .check { color: var(--success); font-weight: 700; flex-shrink: 0; }
+  .plan-limit { font-size: 22px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .plan-limit-label { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+
+  .btn-plan {
+    display: block; width: 100%; text-align: center; padding: 14px;
+    border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer;
+    text-decoration: none; border: none; transition: opacity .2s, transform .1s;
+  }
+  .btn-plan:active { transform: scale(.97); }
+  .btn-primary-plan { background: var(--accent); color: #000; }
+  .btn-primary-plan:hover { opacity: .88; }
+  .btn-ghost-plan { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost-plan:hover { border-color: var(--accent); color: var(--accent); }
+
+  .faq { text-align: left; max-width: 680px; margin: 0 auto 60px; }
+  .faq h2 { font-size: 24px; font-weight: 800; margin-bottom: 24px; text-align: center; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 18px 0; }
+  .faq-q { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .faq-a { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  .clients { margin-bottom: 60px; }
+  .clients h2 { font-size: 15px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px; }
+  .client-logos { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .client-logo { font-size: 14px; color: var(--muted); font-weight: 600; background: var(--card); border: 1px solid var(--border); padding: 10px 22px; border-radius: 8px; }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--card), rgba(255,229,0,0.08));
+    border: 1px solid rgba(255,229,0,0.2); border-radius: 20px;
+    padding: 48px 40px; text-align: center;
+  }
+  .cta-box h2 { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
+  .cta-box p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+  .cta-box a { display: inline-block; background: var(--accent); color: #000; font-weight: 800; font-size: 16px; padding: 15px 40px; border-radius: 12px; text-decoration: none; }
+  .cta-box a:hover { opacity: .88; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Reel<span>Nex</span></div>
+  <div class="nav-links">
+    <a href="/">Studio</a>
+    <a href="/pricing.html" class="active">Pricing</a>
+    <a href="http://localhost:3002" target="_blank">Preview</a>
+  </div>
+</nav>
+
+<main>
+  <h1>Simple, <em>transparent</em> pricing<br>for Indian creators</h1>
+  <p class="tagline">Pay once a month. Get pro reels in Tamil, Hindi, Telugu &amp; Kannada.</p>
+  <div class="offer-banner">🚀 Early Access — 30% off first 3 months for beta clients</div>
+
+  <div class="plans">
+
+    <!-- Starter -->
+    <div class="plan-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>₹</sup>1,999</div>
+      <div class="plan-per">per month</div>
+      <div class="plan-desc">Perfect for individual creators &amp; coaches</div>
+      <div class="plan-limit">10</div>
+      <div class="plan-limit-label">reels / month</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Tamil / Hindi / Telugu subtitles</li>
+        <li><span class="check">✓</span> AI filler &amp; silence removal</li>
+        <li><span class="check">✓</span> 3 colour grade presets</li>
+        <li><span class="check">✓</span> 720p 9:16 export</li>
+        <li><span class="check">✓</span> 1 brand kit</li>
+        <li><span class="check">✓</span> Email support</li>
+      </ul>
+      <a class="btn-plan btn-ghost-plan" href="/api/billing/checkout-page/starter">Get Started</a>
+    </div>
+
+    <!-- Agency (popular) -->
+    <div class="plan-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Agency</div>
+      <div class="plan-price"><sup>₹</sup>3,999</div>
+      <div class="plan-per">per month</div>
+      <div class="plan-desc">Gyms, sports clubs &amp; content agencies</div>
+      <div class="plan-limit">40</div>
+      <div class="plan-limit-label">reels / month</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Everything in Starter</li>
+        <li><span class="check">✓</span> 1080p 9:16 export</li>
+        <li><span class="check">✓</span> Priority processing queue</li>
+        <li><span class="check">✓</span> 5 brand kits</li>
+        <li><span class="check">✓</span> B-roll auto-fetch (Pexels)</li>
+        <li><span class="check">✓</span> WhatsApp support</li>
+      </ul>
+      <a class="btn-plan btn-primary-plan" href="/api/billing/checkout-page/agency">Subscribe Now</a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="plan-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price"><sup>₹</sup>9,999</div>
+      <div class="plan-per">per month</div>
+      <div class="plan-desc">White-label, API access, unlimited volume</div>
+      <div class="plan-limit">∞</div>
+      <div class="plan-limit-label">unlimited reels</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Everything in Agency</li>
+        <li><span class="check">✓</span> White-label output (no ReelNex watermark)</li>
+        <li><span class="check">✓</span> REST API access</li>
+        <li><span class="check">✓</span> Unlimited brand kits</li>
+        <li><span class="check">✓</span> Custom integrations</li>
+        <li><span class="check">✓</span> Dedicated account manager</li>
+      </ul>
+      <a class="btn-plan btn-ghost-plan" href="mailto:abi.tvm02@gmail.com?subject=ReelNex Enterprise Inquiry">Contact Us</a>
+    </div>
+
+  </div>
+
+  <!-- Beta clients -->
+  <div class="clients">
+    <h2>Trusted by</h2>
+    <div class="client-logos">
+      <div class="client-logo">🎯 Rifle Club</div>
+      <div class="client-logo">💪 Gym &amp; Fitness</div>
+      <div class="client-logo">🏊 Ironman Athletes</div>
+      <div class="client-logo">🤸 Sports Academy</div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Which Indian languages do you support?</div>
+      <div class="faq-a">Tamil, Hindi, Telugu, Kannada, and English. Subtitles use Noto Sans fonts so every script renders perfectly — including Tamil curves and Devanagari conjuncts.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How does AI filler removal work?</div>
+      <div class="faq-a">We transcribe your video with ElevenLabs Scribe (word-level timestamps), then Claude analyses the transcript to identify filler words ("ஆமா", "um", "aaaa"), long silences, and redundant phrases. ffmpeg then cuts those segments out precisely.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What's a "reel"?</div>
+      <div class="faq-a">One pipeline run: upload a raw video → get back a 9:16 reel with AI cuts, burned-in subtitles, and colour grade applied. Takes 2–5 minutes depending on video length.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I cancel anytime?</div>
+      <div class="faq-a">Yes. Cancel before your next billing date and you won't be charged. No lock-in, no penalties.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you support vertical (9:16) and landscape (16:9)?</div>
+      <div class="faq-a">Currently optimised for 9:16 vertical reels (Instagram, YouTube Shorts, TikTok). 16:9 support is on the roadmap.</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h2>Ready to make your first reel?</h2>
+    <p>Upload a raw video and see AI subtitles + cuts in under 5 minutes.</p>
+    <a href="/">Open ReelNex Studio →</a>
+  </div>
+
+</main>
+</body>
+</html>

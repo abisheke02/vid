@@ -1,0 +1,46 @@
+{
+  "name": "reelnex",
+  "version": "1.0.0",
+  "description": "ReelNex — AI Video Editor for Content Creators",
+  "scripts": {
+    "dev": "start \"Manager\" cmd /k npm run manager & start \"Studio\" cmd /k npm run studio",
+    "studio": "remotion studio studio/src/index.jsx --port=3002",
+    "manager": "node manager/server.js",
+    "render": "remotion render studio/src/index.jsx DanceVideoTemplate out/video.mp4",
+    "generate": "node scripts/generate-config.js",
+    "grade": "node scripts/apply-grade.js",
+    "ai-grade": "node scripts/ai-grade.js",
+    "analyze": "node scripts/analyze-video.js",
+    "autocut": "node scripts/auto-cut.js",
+    "pipeline": "node scripts/ai-pipeline.js",
+    "analyze-ref": "node scripts/analyze-reference.js",
+    "apply-style": "node scripts/apply-style-to-raw.js",
+    "broll":       "node scripts/ai-broll-bridge.js",
+    "transcribe":  "node scripts/transcribe.js",
+    "subtitle":    "node scripts/subtitle.js",
+    "cut-plan":    "node scripts/cut-planner.js",
+    "grade-video": "node scripts/color-grade.js",
+    "fonts":       "node scripts/download-fonts.js --lang all",
+    "ai-setup":    "cd ai && setup.bat",
+    "ai-download": "cd ai && python model_manager.py --download"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.109.0",
+    "@remotion/cli": "^4.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.0.0",
+    "multer": "^1.4.5-lts.1",
+    "node-fetch": "^3.3.2",
+    "openai": "^6.45.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "remotion": {
+    "entryPoint": "studio/src/index.jsx"
+  }
+}

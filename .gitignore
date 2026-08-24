@@ -1,0 +1,14 @@
+node_modules/
+.env
+
+# Generated / working media (large binaries)
+assets/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

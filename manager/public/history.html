@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReelNex — Job History</title>
+<style>
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --card: #1a1a24; --border: #2a2a38;
+    --accent: #ffe500; --text: #f0f0f0; --muted: #6b6b88;
+    --success: #22c55e; --error: #ef4444; --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; min-height: 100vh; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px; border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.95); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 20px; font-weight: 800; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 100px; }
+  .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  h1 { font-size: 28px; font-weight: 800; }
+  h1 span { color: var(--accent); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .stat-val  { font-size: 30px; font-weight: 900; color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+
+  .filter-row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--card); border-color: var(--accent); color: var(--text); }
+
+  .job-table { width: 100%; border-collapse: collapse; }
+  .job-table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); padding: 0 12px 12px; }
+  .job-table td { padding: 13px 12px; border-top: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+  .job-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .status-badge { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+  .status-done    { background: rgba(34,197,94,.15); color: var(--success); }
+  .status-error   { background: rgba(239,68,68,.15); color: var(--error); }
+  .status-running { background: rgba(255,229,0,.15); color: var(--accent); }
+
+  .job-filename { font-weight: 600; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .job-meta     { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .job-lang     { display: inline-block; padding: 2px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; font-size: 11px; font-weight: 600; }
+  .dl-link      { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 12px; }
+  .dl-link:hover { opacity: .8; }
+
+  .empty { text-align: center; padding: 80px 0; color: var(--muted); }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+
+  .refresh-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .refresh-btn:hover { border-color: var(--accent); color: var(--text); }
+
+  .duration { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Reel<span>Nex</span></div>
+  <div class="nav-links">
+    <a href="/">Studio</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/history" class="active">History</a>
+    <a href="http://localhost:3002" target="_blank">Preview</a>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Pipeline <span>History</span></h1>
+    <button class="refresh-btn" onclick="load()">↺ Refresh</button>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat-card"><div class="stat-val" id="stat-total">—</div><div class="stat-label">Total Jobs</div></div>
+    <div class="stat-card"><div class="stat-val" id="stat-done">—</div><div class="stat-label">Completed</div></div>
+    <div class="stat-card"><div class="stat-val" id="stat-error">—</div><div class="stat-label">Errors</div></div>
+    <div class="stat-card"><div class="stat-val" id="stat-size">—</div><div class="stat-label">Total Output</div></div>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" data-filter="done"    onclick="setFilter('done',this)">Completed</button>
+    <button class="filter-btn" data-filter="error"   onclick="setFilter('error',this)">Errors</button>
+    <button class="filter-btn" data-filter="running" onclick="setFilter('running',this)">Running</button>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<script>
+let jobs = [], currentFilter = "all";
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function fmtDate(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+function fmtDuration(start, end) {
+  if (!start || !end) return "";
+  const s = Math.round((new Date(end) - new Date(start)) / 1000);
+  return s < 60 ? `${s}s` : `${Math.floor(s/60)}m ${s%60}s`;
+}
+
+const LANG_NAMES = { ta: "Tamil", hi: "Hindi", te: "Telugu", kn: "Kannada", en: "English" };
+
+function render() {
+  const filtered = currentFilter === "all" ? jobs : jobs.filter(j => j.status === currentFilter);
+  const el = document.getElementById("content");
+
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty">
+      <div class="empty-icon">${currentFilter === "error" ? "⚠️" : "🎬"}</div>
+      <h2>${currentFilter === "all" ? "No pipeline runs yet" : `No ${currentFilter} jobs`}</h2>
+      <p>${currentFilter === "all" ? 'Go to <a href="/" style="color:var(--accent)">Studio</a> and run your first reel.' : "Try a different filter."}</p>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = `<table class="job-table">
+    <thead><tr>
+      <th>File</th><th>Language</th><th>Grade</th><th>Status</th><th>Started</th><th>Duration</th><th>Output</th>
+    </tr></thead>
+    <tbody>${filtered.map(j => `<tr>
+      <td>
+        <div class="job-filename">${j.filename}</div>
+        <div class="job-meta">max ${j.maxDuration}s · ${j.style} · ${j.preset}</div>
+      </td>
+      <td><span class="job-lang">${LANG_NAMES[j.lang] || j.lang}</span></td>
+      <td style="color:var(--muted);font-size:12px;">${j.grade || "—"}</td>
+      <td><span class="status-badge status-${j.status}">${j.status}</span>${j.error ? `<div style="color:var(--error);font-size:11px;margin-top:4px;max-width:160px;word-break:break-word;">${j.error}</div>` : ""}</td>
+      <td style="white-space:nowrap;">${fmtDate(j.startedAt)}</td>
+      <td class="duration">${fmtDuration(j.startedAt, j.finishedAt)}</td>
+      <td>${j.outputUrl ? `<a class="dl-link" href="${j.outputUrl}" target="_blank">⬇ ${j.sizeMB}MB</a>` : "—"}</td>
+    </tr>`).join("")}
+    </tbody>
+  </table>`;
+}
+
+function updateStats() {
+  const done  = jobs.filter(j => j.status === "done");
+  const err   = jobs.filter(j => j.status === "error");
+  const total = parseFloat(done.reduce((s, j) => s + parseFloat(j.sizeMB || 0), 0).toFixed(1));
+  document.getElementById("stat-total").textContent = jobs.length;
+  document.getElementById("stat-done").textContent  = done.length;
+  document.getElementById("stat-error").textContent = err.length;
+  document.getElementById("stat-size").textContent  = total > 0 ? `${total} MB` : "—";
+}
+
+async function load() {
+  try {
+    jobs = await (await fetch("/api/jobs")).json();
+    updateStats();
+    render();
+  } catch(e) {
+    document.getElementById("content").innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><h2>Could not load jobs</h2><p>${e.message}</p></div>`;
+  }
+}
+
+load();
+setInterval(load, 10000); // auto-refresh every 10s
+</script>
+</body>
+</html>

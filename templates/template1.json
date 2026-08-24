@@ -1,0 +1,199 @@
+{
+  "name": "OPM Dance Studio — Reel Style",
+  "id": "template1",
+  "description": "Bold promo reel. Yellow+white accent text, cursive soft text, location pill, Comment CTA. 9:16 portrait. White flash transitions.",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "colorGrade": {
+    "preset": "analyzed-af_09-m6_(1)",
+    "description": "Auto-analyzed from AF_09-M6_(1).mp4. slightly-warm tone, contrast 1.08, saturation 1.14.",
+    "brightness": 1.1,
+    "contrast": 1.08,
+    "saturation": 1.14,
+    "shadows": -0.1,
+    "highlights": 0,
+    "sharpness": 1,
+    "gamma": 1,
+    "colorTemperature": "slightly-warm",
+    "cssFilter": "brightness(1.10) contrast(1.08) saturate(1.14)",
+    "ffmpegFilters": "eq=contrast=1.08:brightness=0.10:saturation=1.14",
+    "_analysis": {
+      "sampleFrames": 4,
+      "YAVG": 131.7,
+      "YMIN": 11,
+      "YMAX": 242,
+      "SATAVG": 13.29,
+      "dynamicRange": 231,
+      "UAVG": 122.6,
+      "VAVG": 128.6
+    }
+  },
+  "imageEnhancement": {
+    "denoise": {
+      "enabled": false,
+      "level": 0.3,
+      "description": "Temporal + spatial noise reduction",
+      "ffmpegFilter": "hqdn3d=1.5:1.5:6:6"
+    },
+    "upscale4K": {
+      "enabled": false,
+      "targetWidth": 2160,
+      "targetHeight": 3840,
+      "algorithm": "lanczos",
+      "description": "Upscale 1080x1920 to 4K (2160x3840) using Lanczos",
+      "ffmpegFilter": "scale=2160:3840:flags=lanczos+accurate_rnd"
+    },
+    "dustCleaning": {
+      "enabled": false,
+      "description": "Remove dust, sensor noise, compression artifacts while preserving detail",
+      "prompt": "Remove dust spots, sensor noise, and compression artifacts. Preserve fine detail and textures.",
+      "ffmpegFilter": "hqdn3d=2:2:8:8,unsharp=3:3:0.5:3:3:0"
+    },
+    "sharpen": {
+      "enabled": false,
+      "amount": 1.5,
+      "description": "Unsharp mask sharpening (luma only)",
+      "ffmpegFilter": "unsharp=5:5:1.5:0:0:0"
+    }
+  },
+  "audio": {
+    "backgroundMusic": {
+      "enabled": false,
+      "volume": 0.4,
+      "fadeInDuration": 1,
+      "fadeOutDuration": 2,
+      "file": null,
+      "description": "Background music file path relative to project root"
+    },
+    "voiceover": {
+      "enabled": false,
+      "volume": 1,
+      "file": null,
+      "description": "Voiceover file path"
+    },
+    "sourceAudio": {
+      "enabled": true,
+      "volume": 0.8,
+      "muteAfter": null,
+      "description": "Original clip audio. muteAfter in seconds (null = full duration)"
+    }
+  },
+  "transitions": {
+    "type": "white-flash",
+    "durationFrames": 6,
+    "color": "#FFFFFF",
+    "description": "White flash cut between every scene"
+  },
+  "textAnimation": {
+    "type": "spring-scale",
+    "from": 0.8,
+    "to": 1,
+    "stiffness": 200,
+    "damping": 20,
+    "description": "Spring-based scale-up on text entry"
+  },
+  "effects": {
+    "vignette": {
+      "enabled": false,
+      "amount": 0.3,
+      "description": "Dark vignette edge fade"
+    },
+    "grain": {
+      "enabled": false,
+      "amount": 0.08,
+      "description": "Subtle film grain overlay"
+    },
+    "lensFlare": {
+      "enabled": false,
+      "description": "Optional lens flare on cuts"
+    }
+  },
+  "renderQuality": {
+    "crf": 18,
+    "preset": "slow",
+    "pixelFormat": "yuv420p",
+    "codec": "libx264",
+    "description": "CRF 18 = near-lossless. 'slow' preset = best compression ratio."
+  },
+  "styles": {
+    "accent": {
+      "fontFamily": "Arial Black",
+      "fontSize": 88,
+      "fontWeight": 900,
+      "fontStyle": "italic",
+      "line1Color": "#FFE500",
+      "line2Color": "#FFFFFF",
+      "stroke": "6px black",
+      "animation": "spring-scale",
+      "description": "Large bold italic. Line 1 yellow, line 2 white. Black stroke."
+    },
+    "cursive": {
+      "fontFamily": "Georgia",
+      "fontSize": 72,
+      "fontWeight": 400,
+      "fontStyle": "italic",
+      "color": "#FFFFFF",
+      "stroke": "none",
+      "animation": "spring-scale",
+      "description": "Soft serif italic. White. No stroke."
+    },
+    "location": {
+      "fontFamily": "Arial Black",
+      "fontSize": 44,
+      "fontWeight": 700,
+      "fontStyle": "italic",
+      "color": "#FFFFFF",
+      "background": "rgba(0,0,0,0.55)",
+      "borderRadius": 24,
+      "padding": "18px 40px",
+      "animation": "spring-scale",
+      "description": "Studio name + address inside dark pill."
+    },
+    "info": {
+      "fontFamily": "Arial",
+      "fontSize": 48,
+      "fontWeight": 700,
+      "color": "#FFFFFF",
+      "textShadow": "2px 2px 6px rgba(0,0,0,0.5)",
+      "animation": "spring-scale",
+      "description": "Info overlay text with drop shadow."
+    }
+  },
+  "positions": {
+    "upper-third": "Top 35% of screen",
+    "center": "Middle of screen",
+    "lower-third": "Bottom 25% of screen"
+  },
+  "sceneTypes": {
+    "hook": {
+      "textStyle": "accent",
+      "textPosition": "upper-third",
+      "note": "Opening promo hook — big bold claim"
+    },
+    "feature": {
+      "textStyle": "accent",
+      "textPosition": "center",
+      "note": "Feature highlight mid-video"
+    },
+    "soft": {
+      "textStyle": "cursive",
+      "textPosition": "center",
+      "note": "Soft descriptive text"
+    },
+    "location": {
+      "textStyle": "location",
+      "textPosition": "center",
+      "note": "Studio name + address in pill"
+    },
+    "cta": {
+      "textStyle": "accent",
+      "textPosition": "lower-third",
+      "note": "Call to action at end"
+    },
+    "clean": {
+      "text": null,
+      "note": "No text — pure video clip"
+    }
+  }
+}

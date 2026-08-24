@@ -1,0 +1,18 @@
+# Content Script — OPM Dance Studio Reel (Example)
+# Format: START-END | CLIP_FILE | SCENE_TYPE | TEXT (optional)
+# Scene types: hook, feature, soft, location, cta, clean
+# Use \n for line break in text
+# Lines starting with # are comments
+
+0-2   | clip1.mp4  | clean
+2-4   | clip2.mp4  | hook     | 1 Month\nFree Trial
+4-6   | clip3.mp4  | clean
+6-8   | clip4.mp4  | soft     | Dance basics
+8-18  | clip5.mp4  | clean
+18-22 | clip6.mp4  | clean
+22-24 | clip7.mp4  | feature  | No\nPressures
+24-28 | clip8.mp4  | clean
+28-34 | clip9.mp4  | location | OPM Dance Studio\nYumi Sport Center, Gerugambakkam
+34-38 | clip10.mp4 | clean
+38-42 | clip11.mp4 | clean
+42-57 | clip12.mp4 | cta      | Comment\n"Details"

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReelNex — AI Reel Studio</title>
+<style>
+  :root {
+    --bg:      #0a0a0f;
+    --surface: #13131a;
+    --card:    #1a1a24;
+    --border:  #2a2a38;
+    --accent:  #ffe500;
+    --text:    #f0f0f0;
+    --muted:   #6b6b88;
+    --success: #22c55e;
+    --error:   #ef4444;
+    --radius:  14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; min-height: 100vh; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px; border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.95); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 20px; font-weight: 800; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 100px; }
+  h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+  h1 em { color: var(--accent); font-style: normal; }
+  .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; margin-bottom: 20px; }
+  .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin-bottom: 16px; }
+
+  #drop-zone {
+    border: 2px dashed var(--border); border-radius: 12px;
+    padding: 52px 32px; text-align: center; cursor: pointer; position: relative;
+    transition: border-color .2s, background .2s;
+  }
+  #drop-zone.drag-over { border-color: var(--accent); background: rgba(255,229,0,0.04); }
+  #drop-zone.has-file  { border-color: var(--success); border-style: solid; }
+  #drop-zone input     { position: absolute; inset: 0; opacity: 0; cursor: pointer; width:100%; height:100%; }
+  .drop-icon  { font-size: 38px; margin-bottom: 10px; }
+  .drop-label { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .drop-hint  { font-size: 13px; color: var(--muted); }
+  #file-name-label { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 10px; }
+
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  select {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); padding: 10px 12px; font-size: 14px; outline: none;
+  }
+  select:focus { border-color: var(--accent); }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px;
+    border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; border: none;
+    transition: opacity .2s, transform .1s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { opacity: .88; }
+  .btn-primary:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+  .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  #pipeline-card { display: none; }
+  .progress-wrap { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 20px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .4s; width: 0%; }
+
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex; align-items: center; gap: 14px; padding: 13px 16px;
+    border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+    transition: border-color .3s;
+  }
+  .step.active { border-color: var(--accent); }
+  .step.done   { border-color: var(--success); }
+  .step.error  { border-color: var(--error); }
+  .step-icon   { font-size: 18px; width: 26px; text-align: center; }
+  .step-info   { flex: 1; }
+  .step-name   { font-size: 13px; font-weight: 700; }
+  .step-msg    { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .step-badge  { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 700; }
+  .badge-pending { background: var(--border); color: var(--muted); }
+  .badge-running { background: rgba(255,229,0,.15); color: var(--accent); }
+  .badge-done    { background: rgba(34,197,94,.15); color: var(--success); }
+  .badge-error   { background: rgba(239,68,68,.15); color: var(--error); }
+
+  #output-card { display: none; }
+  .output-video { width: 100%; border-radius: 10px; margin-top: 12px; max-height: 420px; background: #000; }
+  .output-actions { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+
+  .asset-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+  .asset-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+    font-size: 13px; cursor: pointer; transition: border-color .2s;
+  }
+  .asset-item:hover { border-color: var(--accent); }
+  .asset-item.selected { border-color: var(--accent); background: rgba(255,229,0,.06); }
+  .asset-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .asset-size { color: var(--muted); font-size: 12px; }
+
+  #toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 18px; font-size: 14px;
+    box-shadow: 0 8px 40px rgba(0,0,0,.7); transform: translateY(16px);
+    opacity: 0; transition: all .3s; pointer-events: none;
+  }
+  #toast.show    { opacity: 1; transform: translateY(0); }
+  #toast.success { border-color: var(--success); }
+  #toast.error   { border-color: var(--error); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Reel<span>Nex</span></div>
+  <div class="nav-links">
+    <a href="/">Studio</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/history">History</a>
+    <a href="http://localhost:3002" target="_blank">Preview</a>
+  </div>
+  <div id="api-status" style="display:flex;gap:8px;"></div>
+</nav>
+
+<main>
+  <h1>Raw Video →<br><em>Pro Reel</em> in Minutes</h1>
+  <p class="subtitle">Upload → AI transcribes → removes fillers → burns Tamil/Hindi subtitles → 9:16 export</p>
+
+  <!-- MODE TABS -->
+  <div style="display:flex;gap:0;margin-bottom:24px;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+    <button id="tab-standard" onclick="switchMode('standard')"
+      style="flex:1;padding:12px;font-size:14px;font-weight:700;background:var(--accent);color:#000;border:none;cursor:pointer;">
+      ⚡ AI Reel Pipeline
+    </button>
+    <button id="tab-reference" onclick="switchMode('reference')"
+      style="flex:1;padding:12px;font-size:14px;font-weight:700;background:var(--card);color:var(--muted);border:none;cursor:pointer;border-left:1px solid var(--border);">
+      🎬 Reference Style
+    </button>
+  </div>
+
+  <!-- ══ STANDARD MODE ══ -->
+  <div id="mode-standard">
+
+  <!-- UPLOAD -->
+  <div class="card">
+    <div class="card-title">Upload Video</div>
+    <div id="drop-zone">
+      <input type="file" id="file-input" accept="video/*" />
+      <div class="drop-icon">🎬</div>
+      <div class="drop-label">Drop your video here</div>
+      <div class="drop-hint">MP4, MOV, AVI up to 500 MB</div>
+      <div id="file-name-label"></div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="card-title">— or pick from assets —</div>
+      <div class="asset-list" id="asset-list">
+        <div style="color:var(--muted);font-size:13px;padding:8px 0;">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="card">
+    <div class="card-title">Pipeline Settings</div>
+    <div class="settings-grid">
+      <div>
+        <label>Language</label>
+        <select id="lang">
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="te">Telugu (తెలుగు)</option>
+          <option value="kn">Kannada (ಕನ್ನಡ)</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div>
+        <label>Subtitle Style</label>
+        <select id="style">
+          <option value="word">Word-by-word (snappy)</option>
+          <option value="line">Full line</option>
+          <option value="karaoke">Karaoke highlight</option>
+          <option value="caption">Caption blocks</option>
+        </select>
+      </div>
+      <div>
+        <label>Subtitle Preset</label>
+        <select id="preset">
+          <option value="bold">Bold (white + outline)</option>
+          <option value="clean">Clean (yellow brand)</option>
+          <option value="minimal">Minimal</option>
+        </select>
+      </div>
+      <div>
+        <label>Colour Grade</label>
+        <select id="grade">
+          <option value="cinematic">Cinematic Sports</option>
+          <option value="warm">Warm Golden</option>
+          <option value="vibrant">Vibrant Punch</option>
+          <option value="neutral">Neutral Clean</option>
+          <option value="none">No Grade</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:16px; max-width:260px;">
+      <label>Max Reel Duration: <strong id="dur-val" style="color:var(--accent);">60s</strong></label>
+      <input type="range" id="max-duration" min="15" max="180" step="5" value="60"
+        oninput="document.getElementById('dur-val').textContent=this.value+'s'" />
+    </div>
+  </div>
+
+  <!-- RUN -->
+  <div style="display:flex;gap:12px;margin-bottom:28px;align-items:center;">
+    <button class="btn btn-primary" id="run-btn" onclick="runPipeline()" disabled>⚡ Generate Reel</button>
+    <button class="btn btn-ghost" onclick="loadAssets()">↺ Refresh</button>
+    <span id="sel-label" style="font-size:13px;color:var(--muted);"></span>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="card" id="pipeline-card">
+    <div class="card-title">Pipeline Progress</div>
+    <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="steps">
+      <div class="step" id="step-upload">
+        <div class="step-icon">📤</div>
+        <div class="step-info"><div class="step-name">Upload</div><div class="step-msg" id="msg-upload">—</div></div>
+        <span class="step-badge badge-pending" id="badge-upload">Pending</span>
+      </div>
+      <div class="step" id="step-transcribe">
+        <div class="step-icon">🎙</div>
+        <div class="step-info"><div class="step-name">Transcribe</div><div class="step-msg" id="msg-transcribe">ElevenLabs Scribe</div></div>
+        <span class="step-badge badge-pending" id="badge-transcribe">Pending</span>
+      </div>
+      <div class="step" id="step-cut-plan">
+        <div class="step-icon">🧠</div>
+        <div class="step-info"><div class="step-name">AI Cut Plan</div><div class="step-msg" id="msg-cut-plan">Claude removes fillers &amp; silences</div></div>
+        <span class="step-badge badge-pending" id="badge-cut-plan">Pending</span>
+      </div>
+      <div class="step" id="step-cut">
+        <div class="step-icon">✂️</div>
+        <div class="step-info"><div class="step-name">Cut Video</div><div class="step-msg" id="msg-cut">ffmpeg precision cuts</div></div>
+        <span class="step-badge badge-pending" id="badge-cut">Pending</span>
+      </div>
+      <div class="step" id="step-subtitle">
+        <div class="step-icon">📝</div>
+        <div class="step-info"><div class="step-name">Burn Subtitles</div><div class="step-msg" id="msg-subtitle">Noto Tamil font rendering</div></div>
+        <span class="step-badge badge-pending" id="badge-subtitle">Pending</span>
+      </div>
+      <div class="step" id="step-grade">
+        <div class="step-icon">🎨</div>
+        <div class="step-info"><div class="step-name">Colour Grade</div><div class="step-msg" id="msg-grade">Cinematic LUT applied via ffmpeg</div></div>
+        <span class="step-badge badge-pending" id="badge-grade">Pending</span>
+      </div>
+      <div class="step" id="step-done">
+        <div class="step-icon">🎉</div>
+        <div class="step-info"><div class="step-name">Reel Ready</div><div class="step-msg" id="msg-done">—</div></div>
+        <span class="step-badge badge-pending" id="badge-done">Pending</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="card" id="output-card">
+    <div class="card-title">Your Reel</div>
+    <video id="output-video" class="output-video" controls></video>
+    <div class="output-actions">
+      <a id="dl-link" class="btn btn-primary" download>⬇ Download</a>
+      <a class="btn btn-ghost" href="http://localhost:3002" target="_blank">🎬 Open Studio</a>
+      <button class="btn btn-ghost" onclick="resetUI()">+ New Reel</button>
+    </div>
+  </div>
+
+  </div><!-- end #mode-standard -->
+
+  <!-- ══ REFERENCE STYLE MODE ══ -->
+  <div id="mode-reference" style="display:none;">
+
+    <div class="card" style="background:linear-gradient(135deg,var(--card),rgba(255,229,0,0.04));border-color:rgba(255,229,0,0.2);">
+      <div class="card-title">How it works</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:13px;">
+        <div style="text-align:center;padding:14px 8px;">
+          <div style="font-size:28px;margin-bottom:8px;">🎬</div>
+          <strong>1. Pick Reference</strong>
+          <div style="color:var(--muted);margin-top:4px;">An edited reel you love — GPT-4o Vision reads its style</div>
+        </div>
+        <div style="text-align:center;padding:14px 8px;">
+          <div style="font-size:28px;margin-bottom:8px;">📹</div>
+          <strong>2. Pick Your Raw</strong>
+          <div style="color:var(--muted);margin-top:4px;">Your raw footage — ElevenLabs transcribes it</div>
+        </div>
+        <div style="text-align:center;padding:14px 8px;">
+          <div style="font-size:28px;margin-bottom:8px;">✨</div>
+          <strong>3. AI Applies</strong>
+          <div style="color:var(--muted);margin-top:4px;">Claude maps the reference style to your content</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pickers -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;">
+      <div class="card">
+        <div class="card-title">Reference Video (edited reel)</div>
+        <div class="asset-list" id="ref-asset-list" style="max-height:200px;">
+          <div style="color:var(--muted);font-size:13px;padding:8px 0;">Loading...</div>
+        </div>
+        <div id="ref-sel-label" style="font-size:12px;color:var(--accent);font-weight:700;margin-top:10px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Your Raw Video</div>
+        <div class="asset-list" id="raw-asset-list" style="max-height:200px;">
+          <div style="color:var(--muted);font-size:13px;padding:8px 0;">Loading...</div>
+        </div>
+        <div id="raw-sel-label" style="font-size:12px;color:var(--accent);font-weight:700;margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- Lang select -->
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">Settings</div>
+      <div style="max-width:200px;">
+        <label>Raw Video Language</label>
+        <select id="ref-lang">
+          <option value="ta">Tamil</option>
+          <option value="hi">Hindi</option>
+          <option value="te">Telugu</option>
+          <option value="kn">Kannada</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <button class="btn btn-primary" id="ref-run-btn" onclick="runReferencePipeline()" disabled>🎬 Apply Reference Style</button>
+      <span id="ref-sel-status" style="font-size:13px;color:var(--muted);margin-left:14px;"></span>
+    </div>
+
+    <!-- Reference pipeline progress -->
+    <div class="card" id="ref-pipeline-card" style="display:none;">
+      <div class="card-title">Style Transfer Progress</div>
+      <div class="progress-wrap"><div class="progress-fill" id="ref-progress-fill"></div></div>
+      <div class="steps">
+        <div class="step" id="ref-step-analyze">
+          <div class="step-icon">🔍</div>
+          <div class="step-info"><div class="step-name">Analyze Reference</div><div class="step-msg" id="ref-msg-analyze">GPT-4o Vision reads color grade + text style</div></div>
+          <span class="step-badge badge-pending" id="ref-badge-analyze">Pending</span>
+        </div>
+        <div class="step" id="ref-step-transcribe">
+          <div class="step-icon">🎙</div>
+          <div class="step-info"><div class="step-name">Transcribe Raw</div><div class="step-msg" id="ref-msg-transcribe">ElevenLabs Scribe with word timestamps</div></div>
+          <span class="step-badge badge-pending" id="ref-badge-transcribe">Pending</span>
+        </div>
+        <div class="step" id="ref-step-map">
+          <div class="step-icon">🧠</div>
+          <div class="step-info"><div class="step-name">Claude Style Mapping</div><div class="step-msg" id="ref-msg-map">AI maps reference overlays to your content</div></div>
+          <span class="step-badge badge-pending" id="ref-badge-map">Pending</span>
+        </div>
+        <div class="step" id="ref-step-config">
+          <div class="step-icon">⚙️</div>
+          <div class="step-info"><div class="step-name">Write Studio Config</div><div class="step-msg" id="ref-msg-config">Remotion video.config.js updated</div></div>
+          <span class="step-badge badge-pending" id="ref-badge-config">Pending</span>
+        </div>
+        <div class="step" id="ref-step-done">
+          <div class="step-icon">🎉</div>
+          <div class="step-info"><div class="step-name">Ready to Preview</div><div class="step-msg" id="ref-msg-done">—</div></div>
+          <span class="step-badge badge-pending" id="ref-badge-done">Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Studio link (shown after done) -->
+    <div class="card" id="ref-output-card" style="display:none;text-align:center;padding:32px;">
+      <div style="font-size:40px;margin-bottom:12px;">✅</div>
+      <h2 style="margin-bottom:8px;">Style Applied!</h2>
+      <p style="color:var(--muted);margin-bottom:24px;">Remotion Studio auto-reloads. Open it to preview your video with the reference style.</p>
+      <a href="http://localhost:3002" target="_blank" class="btn btn-primary" style="display:inline-flex;">🎬 Open Remotion Studio</a>
+    </div>
+
+  </div><!-- end #mode-reference -->
+
+</main>
+
+<div id="toast"></div>
+<script>
+let selFile = null, selAsset = null;
+const runBtn = document.getElementById("run-btn");
+
+function toast(msg, type="info") {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.className = `show ${type}`;
+  clearTimeout(t._t); t._t = setTimeout(() => t.className="", 4000);
+}
+
+// Drop zone
+const dz = document.getElementById("drop-zone");
+const fi = document.getElementById("file-input");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag-over"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("drag-over"));
+dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("drag-over"); if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+fi.addEventListener("change", () => { if (fi.files[0]) setFile(fi.files[0]); });
+
+function setFile(f) {
+  selFile = f; selAsset = null; clearSel();
+  dz.classList.add("has-file");
+  document.getElementById("file-name-label").textContent = `${f.name} (${(f.size/1e6).toFixed(1)} MB)`;
+  document.getElementById("sel-label").textContent = `Selected: ${f.name}`;
+  runBtn.disabled = false;
+}
+
+// Asset list
+async function loadAssets() {
+  const list = document.getElementById("asset-list");
+  list.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:8px 0;">Loading...</div>';
+  try {
+    const vids = (await (await fetch("/api/assets")).json()).filter(a => a.category === "video");
+    if (!vids.length) { list.innerHTML = '<div style="color:var(--muted);font-size:13px;">No videos yet. Upload one above.</div>'; return; }
+    list.innerHTML = vids.map(a => `
+      <div class="asset-item" id="ai-${CSS.escape(a.name)}" onclick="selectAsset('${a.name}')">
+        <span>🎞</span>
+        <span class="asset-name">${a.name}</span>
+        <span class="asset-size">${a.sizeMB} MB</span>
+      </div>`).join("");
+  } catch(e) { list.innerHTML = `<div style="color:var(--error);font-size:13px;">${e.message}</div>`; }
+}
+
+function selectAsset(name) {
+  clearSel(); selAsset = name; selFile = null;
+  dz.classList.remove("has-file");
+  document.getElementById("file-name-label").textContent = "";
+  document.querySelector(`[id="ai-${CSS.escape(name)}"]`)?.classList.add("selected");
+  document.getElementById("sel-label").textContent = `Selected: ${name}`;
+  runBtn.disabled = false;
+}
+
+function clearSel() { document.querySelectorAll(".asset-item.selected").forEach(e => e.classList.remove("selected")); }
+
+// Pipeline
+async function runPipeline() {
+  const lang = document.getElementById("lang").value;
+  const style = document.getElementById("style").value;
+  const preset = document.getElementById("preset").value;
+  const grade = document.getElementById("grade").value;
+  const maxDuration = parseInt(document.getElementById("max-duration").value);
+  runBtn.disabled = true;
+  document.getElementById("pipeline-card").style.display = "block";
+  document.getElementById("output-card").style.display = "none";
+  resetSteps();
+
+  let filename = selAsset;
+
+  if (selFile && !selAsset) {
+    step("upload","running","Uploading...");
+    const fd = new FormData(); fd.append("files", selFile);
+    try {
+      const d = await (await fetch("/api/upload",{method:"POST",body:fd})).json();
+      if (!d.success) throw new Error(d.error);
+      filename = d.uploaded[0].name;
+      step("upload","done",`Uploaded: ${filename}`);
+    } catch(e) { step("upload","error",e.message); runBtn.disabled=false; return; }
+  } else {
+    step("upload","done",`Using: ${filename}`);
+  }
+
+  step("transcribe","running","Sending to ElevenLabs...");
+  const resp = await fetch("/api/reel-pipeline",{
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({filename,lang,style,preset,grade,maxDuration})
+  });
+  if (!resp.ok) { const e=await resp.json(); toast(e.error,"error"); runBtn.disabled=false; return; }
+
+  const reader = resp.body.getReader(); const dec = new TextDecoder(); let buf="";
+  while(true) {
+    const {done,value} = await reader.read(); if(done) break;
+    buf += dec.decode(value,{stream:true});
+    const lines = buf.split("\n"); buf = lines.pop();
+    for(const line of lines) {
+      if(!line.startsWith("data: ")) continue;
+      try { handleEvt(JSON.parse(line.slice(6))); } catch{}
+    }
+  }
+  runBtn.disabled = false;
+}
+
+function handleEvt({step:s,status,message,progress,outputUrl,sizeMB}) {
+  if(progress!=null) document.getElementById("progress-fill").style.width=progress+"%";
+  if(s && s!=="done" && s!=="error") step(s,status,message);
+  if(s==="done") { step("done","done",message); if(outputUrl) showOutput(outputUrl,sizeMB); }
+  if(s==="error") { toast(message,"error"); }
+}
+
+function step(id,status,msg) {
+  const el=document.getElementById(`step-${id}`);
+  const b=document.getElementById(`badge-${id}`);
+  const m=document.getElementById(`msg-${id}`);
+  if(!el) return;
+  el.className=`step ${status==="running"?"active":status==="done"?"done":status==="error"?"error":""}`;
+  b.className=`step-badge badge-${status}`;
+  b.textContent={running:"Running",done:"Done",error:"Error",pending:"Pending"}[status]||status;
+  if(msg) m.textContent=msg;
+}
+
+function showOutput(url,mb) {
+  document.getElementById("output-card").style.display="block";
+  document.getElementById("output-video").src=url;
+  const dl=document.getElementById("dl-link"); dl.href=url; dl.download=url.split("/").pop();
+  toast(`Reel ready! ${mb} MB`,"success");
+  document.getElementById("output-card").scrollIntoView({behavior:"smooth"});
+}
+
+function resetSteps() {
+  ["upload","transcribe","cut-plan","cut","subtitle","grade","done"].forEach(id=>step(id,"pending",""));
+  document.getElementById("progress-fill").style.width="0%";
+}
+
+function resetUI() {
+  selFile=selAsset=null; runBtn.disabled=true;
+  dz.classList.remove("has-file");
+  document.getElementById("file-name-label").textContent="";
+  document.getElementById("sel-label").textContent="";
+  document.getElementById("pipeline-card").style.display="none";
+  document.getElementById("output-card").style.display="none";
+  clearSel(); resetSteps();
+}
+
+loadAssets();
+
+// ── Mode switching ──────────────────────────────────────────────────────────
+function switchMode(mode) {
+  const isRef = mode === "reference";
+  document.getElementById("mode-standard").style.display  = isRef ? "none" : "block";
+  document.getElementById("mode-reference").style.display = isRef ? "block" : "none";
+  document.getElementById("tab-standard").style.background  = isRef ? "var(--card)"   : "var(--accent)";
+  document.getElementById("tab-standard").style.color       = isRef ? "var(--muted)"  : "#000";
+  document.getElementById("tab-reference").style.background = isRef ? "var(--accent)" : "var(--card)";
+  document.getElementById("tab-reference").style.color      = isRef ? "#000"          : "var(--muted)";
+  if (isRef) loadRefAssets();
+}
+
+// ── Reference mode asset pickers ────────────────────────────────────────────
+let selRef = null, selRaw = null;
+
+async function loadRefAssets() {
+  const vids = (await (await fetch("/api/assets")).json()).filter(a => a.category === "video");
+  const makeList = (elId, selFn) => {
+    const el = document.getElementById(elId);
+    if (!vids.length) { el.innerHTML = '<div style="color:var(--muted);font-size:13px;">No videos yet.</div>'; return; }
+    el.innerHTML = vids.map(a => `
+      <div class="asset-item" id="${elId}-${CSS.escape(a.name)}" onclick="${selFn}('${a.name}','${elId}')">
+        <span>🎞</span><span class="asset-name">${a.name}</span><span class="asset-size">${a.sizeMB} MB</span>
+      </div>`).join("");
+  };
+  makeList("ref-asset-list", "selectRef");
+  makeList("raw-asset-list", "selectRaw");
+}
+
+function selectRef(name, listId) {
+  document.querySelectorAll(`#ref-asset-list .asset-item`).forEach(e => e.classList.remove("selected"));
+  document.getElementById(`${listId}-${CSS.escape(name)}`)?.classList.add("selected");
+  selRef = name;
+  document.getElementById("ref-sel-label").textContent = `✓ ${name}`;
+  checkRefReady();
+}
+
+function selectRaw(name, listId) {
+  document.querySelectorAll(`#raw-asset-list .asset-item`).forEach(e => e.classList.remove("selected"));
+  document.getElementById(`${listId}-${CSS.escape(name)}`)?.classList.add("selected");
+  selRaw = name;
+  document.getElementById("raw-sel-label").textContent = `✓ ${name}`;
+  checkRefReady();
+}
+
+function checkRefReady() {
+  const ready = selRef && selRaw;
+  document.getElementById("ref-run-btn").disabled = !ready;
+  document.getElementById("ref-sel-status").textContent = ready
+    ? `Ref: ${selRef} → Raw: ${selRaw}`
+    : selRef ? "Now pick your raw video" : selRaw ? "Now pick the reference video" : "";
+}
+
+// ── Reference pipeline runner ────────────────────────────────────────────────
+async function runReferencePipeline() {
+  if (!selRef || !selRaw) return;
+  const lang = document.getElementById("ref-lang").value;
+  document.getElementById("ref-run-btn").disabled = true;
+  document.getElementById("ref-pipeline-card").style.display = "block";
+  document.getElementById("ref-output-card").style.display = "none";
+  refResetSteps();
+
+  const resp = await fetch("/api/reference-pipeline", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ referenceFilename: selRef, rawFilename: selRaw, lang }),
+  });
+  if (!resp.ok) { const e = await resp.json(); toast(e.error, "error"); document.getElementById("ref-run-btn").disabled = false; return; }
+
+  const reader = resp.body.getReader(); const dec = new TextDecoder(); let buf = "";
+  while (true) {
+    const { done, value } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split("\n"); buf = lines.pop();
+    for (const line of lines) {
+      if (!line.startsWith("data: ")) continue;
+      try { handleRefEvt(JSON.parse(line.slice(6))); } catch {}
+    }
+  }
+  document.getElementById("ref-run-btn").disabled = false;
+}
+
+function handleRefEvt({ step: s, status, message, progress }) {
+  if (progress != null) document.getElementById("ref-progress-fill").style.width = progress + "%";
+  if (s && s !== "done" && s !== "error") refStep(s, status, message);
+  if (s === "done") {
+    refStep("done", "done", message);
+    document.getElementById("ref-output-card").style.display = "block";
+    document.getElementById("ref-output-card").scrollIntoView({ behavior: "smooth" });
+    toast("Style applied! Open Studio to preview.", "success");
+  }
+  if (s === "error") toast(message, "error");
+}
+
+function refStep(id, status, msg) {
+  const el = document.getElementById(`ref-step-${id}`);
+  const b  = document.getElementById(`ref-badge-${id}`);
+  const m  = document.getElementById(`ref-msg-${id}`);
+  if (!el) return;
+  el.className = `step ${status === "running" ? "active" : status === "done" ? "done" : status === "error" ? "error" : ""}`;
+  b.className  = `step-badge badge-${status}`;
+  b.textContent = { running: "Running", done: "Done", error: "Error", pending: "Pending" }[status] || status;
+  if (msg) m.textContent = msg;
+}
+
+function refResetSteps() {
+  ["analyze", "transcribe", "map", "config", "done"].forEach(id => refStep(id, "pending", ""));
+  document.getElementById("ref-progress-fill").style.width = "0%";
+}
+
+// API key status dots in nav
+(async () => {
+  try {
+    const env = await (await fetch("/api/env-check")).json();
+    const keys = [
+      { key: "anthropic",  label: "Claude"  },
+      { key: "elevenlabs", label: "Scribe"  },
+      { key: "pexels",     label: "Pexels"  },
+      { key: "razorpay",   label: "Pay"     },
+    ];
+    document.getElementById("api-status").innerHTML = keys.map(k =>
+      `<span title="${k.label}: ${env[k.key] ? "✓ configured" : "⚠ not set in .env"}"
+        style="width:8px;height:8px;border-radius:50%;background:${env[k.key] ? "var(--success)" : "var(--error)"};display:inline-block;"></span>`
+    ).join("");
+  } catch {}
+})();
+</script>
+</body>
+</html>
