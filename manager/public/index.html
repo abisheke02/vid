@@ -6,34 +6,96 @@
 <title>ReelNex — AI Reel Studio</title>
 <style>
   :root {
-    --bg:      #0a0a0f;
-    --surface: #13131a;
-    --card:    #1a1a24;
-    --border:  #2a2a38;
-    --accent:  #ffe500;
-    --text:    #f0f0f0;
-    --muted:   #6b6b88;
-    --success: #22c55e;
-    --error:   #ef4444;
-    --radius:  14px;
+    --bg:         #f7f7fa;
+    --surface:    #ffffff;
+    --card:       #ffffff;
+    --border:     #e2e2ea;
+    --accent:     #ffe500;
+    --accent-ink: #8a7000;
+    --text:       #14141c;
+    --muted:      #6b6b80;
+    --success:    #15803d;
+    --error:      #dc2626;
+    --radius:     14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; min-height: 100vh; }
+  a { color: inherit; }
 
-  nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 32px; border-bottom: 1px solid var(--border);
-    background: rgba(10,10,15,0.95); position: sticky; top: 0; z-index: 100;
+  /* ── Sidebar (app shell) ──────────────────────────────────────────────── */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 220px;
+    display: flex; flex-direction: column; align-items: stretch;
+    padding: 18px 14px; gap: 4px;
+    background: var(--surface); border-right: 1px solid var(--border);
+    z-index: 200;
   }
-  .logo { font-size: 20px; font-weight: 800; }
-  .logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 24px; font-size: 14px; }
-  .nav-links a { color: var(--muted); text-decoration: none; }
-  .nav-links a:hover { color: var(--text); }
+  .sidebar-logo {
+    width: 40px; height: 40px; border-radius: 10px; margin-bottom: 18px;
+    background: var(--accent); color: #000; font-weight: 900; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .nav-item {
+    position: relative; width: 100%; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+    padding: 0 12px;
+    color: var(--muted); text-decoration: none; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .nav-item:hover { background: var(--card); color: var(--text); }
+  .nav-item.active { background: rgba(255,229,0,.12); color: var(--accent-ink); }
+  .nav-item .tooltip {
+    position: static; opacity: 1; pointer-events: auto;
+    background: none; border: none; color: inherit;
+    font-size: 14px; font-weight: 600; padding: 0;
+    white-space: nowrap;
+  }
+  .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  #api-status { display: flex; flex-direction: row; gap: 6px; align-items: center; padding: 10px 12px; }
+
+  .app-main { margin-left: 220px; min-height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: flex-end;
+    padding: 14px 32px; border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 100;
+  }
 
   main { max-width: 860px; margin: 0 auto; padding: 40px 20px 100px; }
+
+  /* ── Home: creation-mode template cards ───────────────────────────────── */
+  .create-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  @media (max-width: 640px) { .create-grid { grid-template-columns: 1fr; } }
+  .create-card {
+    text-align: left; background: var(--card); border: 2px solid var(--border);
+    border-radius: var(--radius); padding: 22px; cursor: pointer;
+    transition: border-color .15s, transform .1s;
+  }
+  .create-card:hover { transform: translateY(-2px); }
+  .create-card.selected { border-color: var(--accent-ink); background: rgba(255,229,0,0.05); }
+  .create-card-icon { font-size: 26px; margin-bottom: 10px; }
+  .create-card-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .create-card-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+  /* ── Video Prompts gallery ──────────────────────────────────────────── */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin: 32px 0 14px; }
+  .prompt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
+  @media (max-width: 720px) { .prompt-grid { grid-template-columns: 1fr; } }
+  .prompt-card {
+    position: relative; border-radius: var(--radius); overflow: hidden; height: 170px;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+    color: #fff; border: 1px solid var(--border); cursor: default;
+  }
+  .prompt-card-title { font-size: 17px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .prompt-card-btn {
+    align-self: flex-start; background: rgba(255,255,255,0.95); color: #14141c;
+    border: none; border-radius: 8px; padding: 7px 14px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: opacity .15s;
+  }
+  .prompt-card-btn:hover { opacity: .85; }
   h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
-  h1 em { color: var(--accent); font-style: normal; }
+  h1 em { color: var(--accent-ink); font-style: normal; }
   .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
 
   .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; margin-bottom: 20px; }
@@ -44,13 +106,13 @@
     padding: 52px 32px; text-align: center; cursor: pointer; position: relative;
     transition: border-color .2s, background .2s;
   }
-  #drop-zone.drag-over { border-color: var(--accent); background: rgba(255,229,0,0.04); }
+  #drop-zone.drag-over { border-color: var(--accent-ink); background: rgba(255,229,0,0.04); }
   #drop-zone.has-file  { border-color: var(--success); border-style: solid; }
   #drop-zone input     { position: absolute; inset: 0; opacity: 0; cursor: pointer; width:100%; height:100%; }
   .drop-icon  { font-size: 38px; margin-bottom: 10px; }
   .drop-label { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
   .drop-hint  { font-size: 13px; color: var(--muted); }
-  #file-name-label { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 10px; }
+  #file-name-label { font-size: 13px; color: var(--accent-ink); font-weight: 600; margin-top: 10px; }
 
   .settings-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
   label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
@@ -58,7 +120,7 @@
     width: 100%; background: var(--surface); border: 1px solid var(--border);
     border-radius: 8px; color: var(--text); padding: 10px 12px; font-size: 14px; outline: none;
   }
-  select:focus { border-color: var(--accent); }
+  select:focus { border-color: var(--accent-ink); }
   input[type=range] { width: 100%; accent-color: var(--accent); }
 
   .btn {
@@ -71,7 +133,7 @@
   .btn-primary:hover { opacity: .88; }
   .btn-primary:disabled { opacity: .35; cursor: not-allowed; transform: none; }
   .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-ghost:hover { border-color: var(--accent-ink); color: var(--accent-ink); }
 
   #pipeline-card { display: none; }
   .progress-wrap { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 20px; overflow: hidden; }
@@ -83,7 +145,7 @@
     border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
     transition: border-color .3s;
   }
-  .step.active { border-color: var(--accent); }
+  .step.active { border-color: var(--accent-ink); }
   .step.done   { border-color: var(--success); }
   .step.error  { border-color: var(--error); }
   .step-icon   { font-size: 18px; width: 26px; text-align: center; }
@@ -92,7 +154,7 @@
   .step-msg    { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .step-badge  { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 700; }
   .badge-pending { background: var(--border); color: var(--muted); }
-  .badge-running { background: rgba(255,229,0,.15); color: var(--accent); }
+  .badge-running { background: rgba(255,229,0,.15); color: var(--accent-ink); }
   .badge-done    { background: rgba(34,197,94,.15); color: var(--success); }
   .badge-error   { background: rgba(239,68,68,.15); color: var(--error); }
 
@@ -106,9 +168,14 @@
     border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
     font-size: 13px; cursor: pointer; transition: border-color .2s;
   }
-  .asset-item:hover { border-color: var(--accent); }
-  .asset-item.selected { border-color: var(--accent); background: rgba(255,229,0,.06); }
+  .asset-item:hover { border-color: var(--accent-ink); }
+  .asset-item.selected { border-color: var(--accent-ink); background: rgba(255,229,0,.06); }
   .asset-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .asset-delete-btn {
+    background: none; border: none; cursor: pointer; font-size: 14px; padding: 4px 6px;
+    border-radius: 6px; opacity: .5; transition: opacity .15s, background .15s; flex-shrink: 0;
+  }
+  .asset-delete-btn:hover { opacity: 1; background: rgba(220,38,38,.1); }
   .asset-size { color: var(--muted); font-size: 12px; }
 
   #toast {
@@ -125,31 +192,70 @@
 </head>
 <body>
 
-<nav>
-  <div class="logo">Reel<span>Nex</span></div>
-  <div class="nav-links">
-    <a href="/">Studio</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/history">History</a>
-    <a href="http://localhost:3002" target="_blank">Preview</a>
+<div class="sidebar">
+  <div class="sidebar-logo">RN</div>
+
+  <a href="/" class="nav-item active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+    <span class="tooltip">Home</span>
+  </a>
+  <a href="/avatar.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+    <span class="tooltip">Avatar Studio</span>
+  </a>
+  <a href="/create-video.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8l6 4-6 4V8z"/></svg>
+    <span class="tooltip">Prompt→Video</span>
+  </a>
+  <a href="/editor.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="4" rx="1"/><rect x="3" y="14" width="10" height="4" rx="1"/><path d="M9 10v4M17 10v4"/></svg>
+    <span class="tooltip">Editor</span>
+  </a>
+  <a href="/history" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+    <span class="tooltip">History</span>
+  </a>
+  <a href="/pricing" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.1 12.9 3.4A2 2 0 0 0 11.4 3H4a1 1 0 0 0-1 1v7.4c0 .5.2 1 .6 1.4l8.7 8.7a2 2 0 0 0 2.8 0l5.5-5.5a2 2 0 0 0 0-2.9Z"/><circle cx="8" cy="8" r="1.5"/></svg>
+    <span class="tooltip">Pricing</span>
+  </a>
+
+  <div class="sidebar-bottom">
+    <div id="api-status"></div>
+    <a href="http://localhost:3002" target="_blank" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      <span class="tooltip">Open Preview</span>
+    </a>
   </div>
-  <div id="api-status" style="display:flex;gap:8px;"></div>
-</nav>
+</div>
+
+<div class="app-main">
+<div class="topbar"></div>
 
 <main>
   <h1>Raw Video →<br><em>Pro Reel</em> in Minutes</h1>
-  <p class="subtitle">Upload → AI transcribes → removes fillers → burns Tamil/Hindi subtitles → 9:16 export</p>
+  <p class="subtitle">Upload → AI transcribes → removes fillers → inserts B-roll → burns Tamil/Hindi subtitles → 9:16 export</p>
 
-  <!-- MODE TABS -->
-  <div style="display:flex;gap:0;margin-bottom:24px;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
-    <button id="tab-standard" onclick="switchMode('standard')"
-      style="flex:1;padding:12px;font-size:14px;font-weight:700;background:var(--accent);color:#000;border:none;cursor:pointer;">
-      ⚡ AI Reel Pipeline
+  <!-- CREATE: template cards -->
+  <div class="create-grid">
+    <button id="tab-standard" class="create-card selected" onclick="switchMode('standard')">
+      <div class="create-card-icon">⚡</div>
+      <div class="create-card-title">AI Reel Pipeline</div>
+      <div class="create-card-desc">Upload raw footage → auto transcribe, cut, subtitle &amp; grade into a 9:16 reel.</div>
     </button>
-    <button id="tab-reference" onclick="switchMode('reference')"
-      style="flex:1;padding:12px;font-size:14px;font-weight:700;background:var(--card);color:var(--muted);border:none;cursor:pointer;border-left:1px solid var(--border);">
-      🎬 Reference Style
+    <button id="tab-reference" class="create-card" onclick="switchMode('reference')">
+      <div class="create-card-icon">🎬</div>
+      <div class="create-card-title">Reference Style</div>
+      <div class="create-card-desc">Give it an edit you love — AI maps that style onto your raw footage.</div>
     </button>
+  </div>
+
+  <!-- VIDEO PROMPTS: pick a template, pre-fills grade + jumps to upload -->
+  <div class="section-header">
+    <div class="card-title" style="margin-bottom:0;">Video Prompts</div>
+  </div>
+  <div class="prompt-grid" id="prompt-grid">
+    <div style="color:var(--muted);font-size:13px;">Loading templates...</div>
   </div>
 
   <!-- ══ STANDARD MODE ══ -->
@@ -217,7 +323,7 @@
       </div>
     </div>
     <div style="margin-top:16px; max-width:260px;">
-      <label>Max Reel Duration: <strong id="dur-val" style="color:var(--accent);">60s</strong></label>
+      <label>Max Reel Duration: <strong id="dur-val" style="color:var(--accent-ink);">60s</strong></label>
       <input type="range" id="max-duration" min="15" max="180" step="5" value="60"
         oninput="document.getElementById('dur-val').textContent=this.value+'s'" />
     </div>
@@ -255,6 +361,11 @@
         <div class="step-info"><div class="step-name">Cut Video</div><div class="step-msg" id="msg-cut">ffmpeg precision cuts</div></div>
         <span class="step-badge badge-pending" id="badge-cut">Pending</span>
       </div>
+      <div class="step" id="step-broll">
+        <div class="step-icon">🎥</div>
+        <div class="step-info"><div class="step-name">B-roll Cutaways</div><div class="step-msg" id="msg-broll">Claude picks moments · Pexels stock footage</div></div>
+        <span class="step-badge badge-pending" id="badge-broll">Pending</span>
+      </div>
       <div class="step" id="step-subtitle">
         <div class="step-icon">📝</div>
         <div class="step-info"><div class="step-name">Burn Subtitles</div><div class="step-msg" id="msg-subtitle">Noto Tamil font rendering</div></div>
@@ -279,7 +390,7 @@
     <video id="output-video" class="output-video" controls></video>
     <div class="output-actions">
       <a id="dl-link" class="btn btn-primary" download>⬇ Download</a>
-      <a class="btn btn-ghost" href="http://localhost:3002" target="_blank">🎬 Open Studio</a>
+      <a class="btn btn-ghost" href="/editor.html">✎ Edit manually</a>
       <button class="btn btn-ghost" onclick="resetUI()">+ New Reel</button>
     </div>
   </div>
@@ -317,14 +428,14 @@
         <div class="asset-list" id="ref-asset-list" style="max-height:200px;">
           <div style="color:var(--muted);font-size:13px;padding:8px 0;">Loading...</div>
         </div>
-        <div id="ref-sel-label" style="font-size:12px;color:var(--accent);font-weight:700;margin-top:10px;"></div>
+        <div id="ref-sel-label" style="font-size:12px;color:var(--accent-ink);font-weight:700;margin-top:10px;"></div>
       </div>
       <div class="card">
         <div class="card-title">Your Raw Video</div>
         <div class="asset-list" id="raw-asset-list" style="max-height:200px;">
           <div style="color:var(--muted);font-size:13px;padding:8px 0;">Loading...</div>
         </div>
-        <div id="raw-sel-label" style="font-size:12px;color:var(--accent);font-weight:700;margin-top:10px;"></div>
+        <div id="raw-sel-label" style="font-size:12px;color:var(--accent-ink);font-weight:700;margin-top:10px;"></div>
       </div>
     </div>
 
@@ -392,6 +503,7 @@
   </div><!-- end #mode-reference -->
 
 </main>
+</div><!-- end .app-main -->
 
 <div id="toast"></div>
 <script>
@@ -432,8 +544,23 @@ async function loadAssets() {
         <span>🎞</span>
         <span class="asset-name">${a.name}</span>
         <span class="asset-size">${a.sizeMB} MB</span>
+        <button class="asset-delete-btn" title="Delete" onclick="event.stopPropagation(); deleteAsset('${a.name}')">🗑</button>
       </div>`).join("");
   } catch(e) { list.innerHTML = `<div style="color:var(--error);font-size:13px;">${e.message}</div>`; }
+}
+
+async function deleteAsset(name) {
+  if (!confirm(`Delete "${name}"? This can't be undone.`)) return;
+  try {
+    const resp = await fetch(`/api/assets/${encodeURIComponent(name)}`, { method: "DELETE" });
+    const d = await resp.json();
+    if (!d.success) throw new Error(d.error || "Delete failed");
+    if (selAsset === name) { selAsset = null; runBtn.disabled = true; document.getElementById("sel-label").textContent = ""; }
+    toast(`Deleted "${name}"`, "success");
+    loadAssets();
+  } catch (e) {
+    toast(e.message, "error");
+  }
 }
 
 function selectAsset(name) {
@@ -521,7 +648,7 @@ function showOutput(url,mb) {
 }
 
 function resetSteps() {
-  ["upload","transcribe","cut-plan","cut","subtitle","grade","done"].forEach(id=>step(id,"pending",""));
+  ["upload","transcribe","cut-plan","cut","broll","subtitle","grade","done"].forEach(id=>step(id,"pending",""));
   document.getElementById("progress-fill").style.width="0%";
 }
 
@@ -537,15 +664,55 @@ function resetUI() {
 
 loadAssets();
 
+// ── Video Prompts gallery ───────────────────────────────────────────────────
+const PROMPT_IDS = ["ad_campaign", "content_reel", "motivation", "podcast_clip", "professional"];
+const PROMPT_GRADIENTS = {
+  ad_campaign:   "linear-gradient(135deg,#7a1f1f,#c2410c)",
+  content_reel:  "linear-gradient(135deg,#701a75,#be185d)",
+  motivation:    "linear-gradient(135deg,#0f172a,#1e3a5f)",
+  podcast_clip:  "linear-gradient(135deg,#134e4a,#0f766e)",
+  professional:  "linear-gradient(135deg,#1e293b,#334155)",
+};
+// Template JSON "colorGrade" tags don't match color-grade.js's actual preset
+// keys (warm|neutral|vibrant|cinematic|none) — map to the closest one.
+const PROMPT_GRADE_MAP = {
+  ad_campaign: "vibrant", content_reel: "vibrant", motivation: "cinematic",
+  podcast_clip: "neutral", professional: "neutral",
+};
+
+async function loadPrompts() {
+  const grid = document.getElementById("prompt-grid");
+  try {
+    const all = await (await fetch("/api/templates")).json();
+    const templates = PROMPT_IDS.map(id => all.find(t => t.id === id)).filter(Boolean);
+    if (!templates.length) { grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">No templates found.</div>'; return; }
+    grid.innerHTML = templates.map(t => `
+      <div class="prompt-card" style="background:${PROMPT_GRADIENTS[t.id] || 'linear-gradient(135deg,#334155,#1e293b)'}">
+        <div class="prompt-card-title">${t.name}</div>
+        <button class="prompt-card-btn" onclick="usePrompt('${t.id}')">Create Now →</button>
+      </div>`).join("");
+  } catch (e) {
+    grid.innerHTML = `<div style="color:var(--error);font-size:13px;">${e.message}</div>`;
+  }
+}
+
+function usePrompt(id) {
+  switchMode("standard");
+  const grade = PROMPT_GRADE_MAP[id];
+  if (grade) document.getElementById("grade").value = grade;
+  document.getElementById("drop-zone").scrollIntoView({ behavior: "smooth", block: "center" });
+  toast(`Template selected — grade set to "${grade}". Now upload your video.`);
+}
+
+loadPrompts();
+
 // ── Mode switching ──────────────────────────────────────────────────────────
 function switchMode(mode) {
   const isRef = mode === "reference";
   document.getElementById("mode-standard").style.display  = isRef ? "none" : "block";
   document.getElementById("mode-reference").style.display = isRef ? "block" : "none";
-  document.getElementById("tab-standard").style.background  = isRef ? "var(--card)"   : "var(--accent)";
-  document.getElementById("tab-standard").style.color       = isRef ? "var(--muted)"  : "#000";
-  document.getElementById("tab-reference").style.background = isRef ? "var(--accent)" : "var(--card)";
-  document.getElementById("tab-reference").style.color      = isRef ? "#000"          : "var(--muted)";
+  document.getElementById("tab-standard").classList.toggle("selected", !isRef);
+  document.getElementById("tab-reference").classList.toggle("selected", isRef);
   if (isRef) loadRefAssets();
 }
 
@@ -560,6 +727,7 @@ async function loadRefAssets() {
     el.innerHTML = vids.map(a => `
       <div class="asset-item" id="${elId}-${CSS.escape(a.name)}" onclick="${selFn}('${a.name}','${elId}')">
         <span>🎞</span><span class="asset-name">${a.name}</span><span class="asset-size">${a.sizeMB} MB</span>
+        <button class="asset-delete-btn" title="Delete" onclick="event.stopPropagation(); deleteAsset('${a.name}').then(loadRefAssets)">🗑</button>
       </div>`).join("");
   };
   makeList("ref-asset-list", "selectRef");

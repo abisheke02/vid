@@ -1,0 +1,84 @@
+{
+  "id": "ad_campaign",
+  "name": "Advertisement Campaign",
+  "description": "High-converting ad video with urgency elements, CTA buttons, countdown timers, and conversion-optimized structure",
+  "aspect": "9:16",
+  "aspectVariants": ["9:16", "16:9", "1:1", "4:5"],
+  "duration": { "min": 15, "max": 30, "recommended": 20 },
+  "structure": ["attention_hook", "problem_agitation", "solution_reveal", "social_proof", "offer", "cta_urgency"],
+  "style": {
+    "cuts": "rapid",
+    "textStyle": "bold_urgent",
+    "transitions": "snap_cut",
+    "musicVolume": 0.15,
+    "speedRamp": true,
+    "fontFamily": "Montserrat",
+    "fontSize": { "headline": 64, "subheadline": 40, "cta": 36, "price": 56, "countdown": 72 },
+    "animation": "pop_in",
+    "pacing": "fast",
+    "urgencyElements": {
+      "countdown": {
+        "enabled": true,
+        "style": "flip_clock",
+        "position": "top_center",
+        "color": "#ff3333",
+        "text": "Offer ends in"
+      },
+      "ctaButton": {
+        "enabled": true,
+        "style": "rounded_pill",
+        "backgroundColor": "#ff4444",
+        "textColor": "#ffffff",
+        "text": "Shop Now",
+        "animation": "pulse_glow",
+        "position": "bottom_center",
+        "showAt": 0.7
+      },
+      "priceTag": {
+        "enabled": true,
+        "style": "strikethrough_reveal",
+        "originalColor": "#999999",
+        "saleColor": "#ff3333"
+      },
+      "limitedBadge": {
+        "enabled": true,
+        "text": "LIMITED TIME",
+        "style": "ribbon",
+        "color": "#ff6600"
+      }
+    }
+  },
+  "colorGrade": {
+    "preset": "high_contrast",
+    "contrast": 1.2,
+    "saturation": 1.15,
+    "warmth": 1.05
+  },
+  "audio": {
+    "musicGenre": "upbeat_electronic",
+    "musicEnergy": "high",
+    "buildUp": true,
+    "voiceoverStyle": "energetic_announcer",
+    "sfx": ["cash_register", "whoosh_fast", "notification_urgent", "pop", "swipe"]
+  },
+  "hooks": {
+    "patterns": [
+      "Stop scrolling! {benefit}",
+      "You won't believe this {product} deal",
+      "Last chance: {offer}",
+      "{number}% of people don't know this",
+      "Wait for it... 🤯"
+    ]
+  },
+  "export": {
+    "resolution": "1080x1920",
+    "fps": 30,
+    "bitrate": "10M",
+    "format": "mp4",
+    "variants": [
+      { "name": "story", "aspect": "9:16", "duration": 15 },
+      { "name": "feed", "aspect": "1:1", "duration": 30 },
+      { "name": "landscape", "aspect": "16:9", "duration": 30 }
+    ]
+  }
+}

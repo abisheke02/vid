@@ -1,0 +1,16 @@
+{
+  "id": "content_reel",
+  "name": "Content Reel (Instagram/YouTube Shorts)",
+  "description": "Short-form vertical content with fast cuts and bold text",
+  "aspect": "9:16",
+  "duration": { "min": 15, "max": 60, "recommended": 30 },
+  "structure": ["hook", "content", "cta"],
+  "style": {
+    "cuts": "fast",
+    "textStyle": "bold_centered",
+    "transitions": "white_flash",
+    "musicVolume": 0.2,
+    "speedRamp": true
+  },
+  "colorGrade": { "preset": "vibrant" }
+}

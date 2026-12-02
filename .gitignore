@@ -12,3 +12,19 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Python environments & caches
+venv/
+venv_*/
+__pycache__/
+*.pyc
+
+# AI model weights & third-party clones (downloaded by setup scripts)
+ai_models/
+ai/lipsync/MuseTalk/
+
+# Generated / user media in AI folders
+ai/lipsync/avatars/
+ai/tts/cache/
+ai/tts/test_output.wav
+*.lock

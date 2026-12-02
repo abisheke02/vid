@@ -1,0 +1,220 @@
+{
+  "$schema": "ReelNex Format Configuration v2.0",
+  "version": "2.0.0",
+  "description": "Platform-optimized export format definitions for multi-format video export",
+
+  "formats": {
+    "9:16": {
+      "id": "9_16",
+      "name": "Vertical (9:16)",
+      "description": "Instagram Reels, YouTube Shorts, TikTok, Snapchat Stories",
+      "aspect_ratio": "9:16",
+      "aspect_decimal": 0.5625,
+      "resolutions": {
+        "sd": { "width": 720, "height": 1280 },
+        "hd": { "width": 1080, "height": 1920 },
+        "uhd": { "width": 2160, "height": 3840 }
+      },
+      "default_resolution": "hd",
+      "crop_strategy": "center-crop",
+      "allowed_strategies": ["center-crop", "pad-blur", "smart-crop", "stretch"],
+      "suffix": "_9x16",
+      "platforms": ["instagram_reels", "youtube_shorts", "tiktok", "snapchat"],
+      "max_duration_seconds": {
+        "instagram_reels": 90,
+        "youtube_shorts": 60,
+        "tiktok": 180,
+        "snapchat": 60
+      },
+      "recommended_fps": 30,
+      "max_file_size_mb": {
+        "instagram_reels": 250,
+        "tiktok": 287
+      }
+    },
+
+    "16:9": {
+      "id": "16_9",
+      "name": "Landscape (16:9)",
+      "description": "YouTube, Vimeo, standard widescreen",
+      "aspect_ratio": "16:9",
+      "aspect_decimal": 1.7778,
+      "resolutions": {
+        "sd": { "width": 1280, "height": 720 },
+        "hd": { "width": 1920, "height": 1080 },
+        "uhd": { "width": 3840, "height": 2160 }
+      },
+      "default_resolution": "hd",
+      "crop_strategy": "center-crop",
+      "allowed_strategies": ["center-crop", "pad-blur", "smart-crop", "stretch"],
+      "suffix": "_16x9",
+      "platforms": ["youtube", "vimeo", "facebook_video", "twitter_video"],
+      "max_duration_seconds": {
+        "youtube": 43200,
+        "vimeo": 25200,
+        "facebook_video": 14400
+      },
+      "recommended_fps": 30,
+      "max_file_size_mb": {
+        "youtube": 131072,
+        "vimeo": 25600
+      }
+    },
+
+    "1:1": {
+      "id": "1_1",
+      "name": "Square (1:1)",
+      "description": "Instagram Feed, Facebook Feed, LinkedIn",
+      "aspect_ratio": "1:1",
+      "aspect_decimal": 1.0,
+      "resolutions": {
+        "sd": { "width": 720, "height": 720 },
+        "hd": { "width": 1080, "height": 1080 },
+        "uhd": { "width": 2160, "height": 2160 }
+      },
+      "default_resolution": "hd",
+      "crop_strategy": "pad-blur",
+      "allowed_strategies": ["center-crop", "pad-blur", "smart-crop", "stretch"],
+      "suffix": "_1x1",
+      "platforms": ["instagram_feed", "facebook_feed", "linkedin"],
+      "max_duration_seconds": {
+        "instagram_feed": 60,
+        "facebook_feed": 240,
+        "linkedin": 600
+      },
+      "recommended_fps": 30,
+      "max_file_size_mb": {
+        "instagram_feed": 250,
+        "linkedin": 5120
+      }
+    },
+
+    "4:5": {
+      "id": "4_5",
+      "name": "Portrait (4:5)",
+      "description": "Instagram Feed portrait, Facebook Feed portrait",
+      "aspect_ratio": "4:5",
+      "aspect_decimal": 0.8,
+      "resolutions": {
+        "sd": { "width": 720, "height": 900 },
+        "hd": { "width": 1080, "height": 1350 },
+        "uhd": { "width": 2160, "height": 2700 }
+      },
+      "default_resolution": "hd",
+      "crop_strategy": "center-crop",
+      "allowed_strategies": ["center-crop", "pad-blur", "smart-crop", "stretch"],
+      "suffix": "_4x5",
+      "platforms": ["instagram_feed", "facebook_feed"],
+      "max_duration_seconds": {
+        "instagram_feed": 60,
+        "facebook_feed": 240
+      },
+      "recommended_fps": 30,
+      "max_file_size_mb": {
+        "instagram_feed": 250
+      }
+    },
+
+    "21:9": {
+      "id": "21_9",
+      "name": "Ultrawide (21:9)",
+      "description": "Cinematic ultrawide format",
+      "aspect_ratio": "21:9",
+      "aspect_decimal": 2.3333,
+      "resolutions": {
+        "sd": { "width": 1680, "height": 720 },
+        "hd": { "width": 2520, "height": 1080 },
+        "uhd": { "width": 5040, "height": 2160 }
+      },
+      "default_resolution": "hd",
+      "crop_strategy": "pad-blur",
+      "allowed_strategies": ["center-crop", "pad-blur", "stretch"],
+      "suffix": "_21x9",
+      "platforms": ["cinema", "presentation"],
+      "recommended_fps": 24,
+      "max_file_size_mb": {}
+    }
+  },
+
+  "quality_presets": {
+    "draft": {
+      "label": "Draft (480p)",
+      "scale_key": "sd",
+      "scale_factor": 0.5,
+      "crf": 30,
+      "preset": "ultrafast",
+      "audio_bitrate": "96k",
+      "description": "Fast preview for checking framing"
+    },
+    "standard": {
+      "label": "Standard (1080p)",
+      "scale_key": "hd",
+      "scale_factor": 1.0,
+      "crf": 22,
+      "preset": "medium",
+      "audio_bitrate": "192k",
+      "description": "Production quality for most platforms"
+    },
+    "high": {
+      "label": "High (1080p+)",
+      "scale_key": "hd",
+      "scale_factor": 1.0,
+      "crf": 18,
+      "preset": "slow",
+      "audio_bitrate": "256k",
+      "description": "Premium quality, larger file size"
+    },
+    "ultra": {
+      "label": "Ultra (4K)",
+      "scale_key": "uhd",
+      "scale_factor": 2.0,
+      "crf": 16,
+      "preset": "slow",
+      "audio_bitrate": "320k",
+      "description": "Maximum quality, 4K resolution"
+    }
+  },
+
+  "encoding_defaults": {
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "pixel_format": "yuv420p",
+    "profile": "high",
+    "level": "4.2",
+    "sample_rate": 48000,
+    "audio_channels": 2,
+    "movflags": "+faststart",
+    "color_primaries": "bt709",
+    "color_trc": "bt709",
+    "colorspace": "bt709"
+  },
+
+  "watermark_defaults": {
+    "position": "bottom-right",
+    "opacity": 0.6,
+    "size_percent": 0.12,
+    "margin_px": 24,
+    "fade_in_seconds": 0.5,
+    "fade_out_seconds": 0.5
+  },
+
+  "crop_strategies": {
+    "center-crop": {
+      "description": "Crop from center to fill target frame. No black bars, may lose edges.",
+      "best_for": "Subject-centered footage (talking heads, product shots)"
+    },
+    "pad-blur": {
+      "description": "Fit video within frame, fill remaining space with blurred copy of the video.",
+      "best_for": "Footage where edges contain important content"
+    },
+    "smart-crop": {
+      "description": "AI-assisted crop that follows the subject/point of interest.",
+      "best_for": "Action footage, moving subjects",
+      "requires": "face_detection or object_tracking"
+    },
+    "stretch": {
+      "description": "Stretch video to fill target frame. Fast but distorts.",
+      "best_for": "Graphics, animations, non-realistic content"
+    }
+  }
+}

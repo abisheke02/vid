@@ -1,0 +1,121 @@
+{
+  "presets": {
+    "avatar_background": {
+      "description": "Portrait background for avatar/talking-head videos",
+      "size": "1080x1920",
+      "width": 1080,
+      "height": 1920,
+      "steps": 2,
+      "guidance_scale": 0.0,
+      "prompt_prefix": "clean professional background,",
+      "prompt_suffix": ", soft lighting, shallow depth of field, no text, no people",
+      "negative_prompt": "text, watermark, logo, person, face, blurry, noisy, low quality, distorted",
+      "examples": [
+        "soft gradient blue and purple",
+        "modern office with plants",
+        "abstract geometric shapes",
+        "bookshelf with warm lighting",
+        "minimalist studio with LED lights"
+      ]
+    },
+    "youtube_thumbnail": {
+      "description": "Landscape thumbnail for YouTube videos",
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "steps": 3,
+      "guidance_scale": 0.0,
+      "prompt_prefix": "eye-catching YouTube thumbnail style,",
+      "prompt_suffix": ", vibrant colors, high contrast, dramatic lighting, 4K quality",
+      "negative_prompt": "text, watermark, blurry, low quality, boring, flat lighting, dull colors",
+      "examples": [
+        "tech gadgets on desk with neon glow",
+        "dramatic reaction scene with spotlight",
+        "cooking setup with steam and fresh ingredients",
+        "gaming setup with RGB lighting",
+        "travel destination with golden hour light"
+      ]
+    },
+    "broll_scene": {
+      "description": "Cinematic B-roll stills for video production",
+      "size": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "steps": 4,
+      "guidance_scale": 0.0,
+      "prompt_prefix": "cinematic film still,",
+      "prompt_suffix": ", professional cinematography, beautiful composition, color graded, film grain, 35mm",
+      "negative_prompt": "text, watermark, cartoon, anime, illustration, painting, low quality, amateur, overexposed",
+      "examples": [
+        "city traffic at night with bokeh lights",
+        "coffee being poured in slow motion",
+        "hands typing on keyboard in dim office",
+        "aerial view of highway at sunset",
+        "rain drops on window with city blur behind"
+      ]
+    },
+    "social_square": {
+      "description": "Square format for Instagram/social media posts",
+      "size": "1080x1080",
+      "width": 1080,
+      "height": 1080,
+      "steps": 2,
+      "guidance_scale": 0.0,
+      "prompt_prefix": "social media post style,",
+      "prompt_suffix": ", clean composition, trendy aesthetic, high quality",
+      "negative_prompt": "text, watermark, blurry, low quality, cluttered, busy background",
+      "examples": [
+        "flat lay product arrangement on marble",
+        "minimalist workspace with coffee",
+        "nature close-up with morning dew",
+        "food photography with natural light"
+      ]
+    },
+    "story_vertical": {
+      "description": "Vertical format for Instagram/TikTok stories and Reels",
+      "size": "1080x1920",
+      "width": 1080,
+      "height": 1920,
+      "steps": 2,
+      "guidance_scale": 0.0,
+      "prompt_prefix": "",
+      "prompt_suffix": ", vertical composition, mobile-first framing, vibrant",
+      "negative_prompt": "text, watermark, horizontal composition, blurry, low quality",
+      "examples": [
+        "urban street at night with neon signs",
+        "fitness motivation with gym equipment",
+        "outfit of the day flat lay on bed",
+        "morning routine aesthetic with sunrise"
+      ]
+    },
+    "product_shot": {
+      "description": "Clean product photography on neutral background",
+      "size": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "steps": 4,
+      "guidance_scale": 0.0,
+      "prompt_prefix": "professional product photography,",
+      "prompt_suffix": ", studio lighting, clean white background, high detail, commercial quality",
+      "negative_prompt": "text, watermark, person, hand, blurry, shadow artifacts, dirty background, low quality",
+      "examples": [
+        "wireless headphones floating with reflection",
+        "skincare bottle with water droplets",
+        "sneaker on pedestal with dramatic lighting",
+        "smartwatch showing time on wrist stand"
+      ]
+    }
+  },
+  "_metadata": {
+    "version": "1.0.0",
+    "description": "ReelNex image generation presets for common video production use cases",
+    "model": "stabilityai/sdxl-turbo",
+    "notes": [
+      "All sizes are WxH format",
+      "Dimensions are auto-aligned to multiples of 8",
+      "prompt_prefix/suffix are automatically combined with user prompt",
+      "guidance_scale=0.0 is optimal for SDXL-Turbo",
+      "steps 1-4 range; higher = marginal quality improvement"
+    ]
+  }
+}

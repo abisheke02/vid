@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "description": "ReelNex built-in background presets for avatar compositing",
+  "backgrounds": [
+    {
+      "id": "midnight-navy",
+      "name": "Midnight Navy",
+      "type": "solid",
+      "color": "#1B3A5C",
+      "description": "Deep professional navy blue",
+      "tags": ["professional", "dark", "corporate"]
+    },
+    {
+      "id": "charcoal-black",
+      "name": "Charcoal Black",
+      "type": "solid",
+      "color": "#1A1A2E",
+      "description": "Near-black with subtle blue undertone",
+      "tags": ["dark", "cinematic", "minimal"]
+    },
+    {
+      "id": "pure-white",
+      "name": "Pure White",
+      "type": "solid",
+      "color": "#FFFFFF",
+      "description": "Clean white studio backdrop",
+      "tags": ["clean", "studio", "light"]
+    },
+    {
+      "id": "warm-cream",
+      "name": "Warm Cream",
+      "type": "solid",
+      "color": "#F5F0E8",
+      "description": "Warm off-white with creamy undertone",
+      "tags": ["warm", "soft", "light"]
+    },
+    {
+      "id": "forest-green",
+      "name": "Forest Green",
+      "type": "solid",
+      "color": "#1B4332",
+      "description": "Deep forest green for nature themes",
+      "tags": ["nature", "dark", "earthy"]
+    },
+    {
+      "id": "sunset-gradient",
+      "name": "Sunset Gradient",
+      "type": "gradient",
+      "colors": ["#FF6B35", "#F7931E"],
+      "direction": "vertical",
+      "description": "Warm sunset orange vertical gradient",
+      "tags": ["warm", "energetic", "social"]
+    },
+    {
+      "id": "ocean-depth",
+      "name": "Ocean Depth",
+      "type": "gradient",
+      "colors": ["#0A1628", "#1B3A5C"],
+      "direction": "vertical",
+      "description": "Deep ocean blue top-to-bottom gradient",
+      "tags": ["professional", "dark", "calm"]
+    },
+    {
+      "id": "aurora-purple",
+      "name": "Aurora Purple",
+      "type": "gradient",
+      "colors": ["#2D1B69", "#6C3FA0"],
+      "direction": "vertical",
+      "description": "Rich purple aurora gradient",
+      "tags": ["creative", "dark", "vibrant"]
+    },
+    {
+      "id": "mint-fresh",
+      "name": "Mint Fresh",
+      "type": "gradient",
+      "colors": ["#E8F5E9", "#4CAF50"],
+      "direction": "vertical",
+      "description": "Light-to-rich green gradient",
+      "tags": ["fresh", "health", "light"]
+    },
+    {
+      "id": "coral-warmth",
+      "name": "Coral Warmth",
+      "type": "gradient",
+      "colors": ["#FF6B6B", "#C44569"],
+      "direction": "vertical",
+      "description": "Coral to deep pink gradient",
+      "tags": ["warm", "energetic", "social"]
+    },
+    {
+      "id": "steel-radial",
+      "name": "Steel Radial",
+      "type": "radial",
+      "colors": ["#4A5568", "#1A202C"],
+      "description": "Radial steel gray spotlight effect",
+      "tags": ["professional", "dark", "spotlight"]
+    },
+    {
+      "id": "gold-radial",
+      "name": "Gold Radial",
+      "type": "radial",
+      "colors": ["#F6E05E", "#744210"],
+      "description": "Radial gold spotlight — premium feel",
+      "tags": ["premium", "warm", "luxury"]
+    },
+    {
+      "id": "electric-blue",
+      "name": "Electric Blue",
+      "type": "gradient",
+      "colors": ["#0066FF", "#00D4FF"],
+      "direction": "horizontal",
+      "description": "Horizontal electric blue tech gradient",
+      "tags": ["tech", "vibrant", "modern"]
+    },
+    {
+      "id": "dark-rose",
+      "name": "Dark Rose",
+      "type": "gradient",
+      "colors": ["#2C0E37", "#832161"],
+      "direction": "vertical",
+      "description": "Moody dark rose gradient",
+      "tags": ["moody", "dark", "elegant"]
+    },
+    {
+      "id": "neon-gradient",
+      "name": "Neon Gradient",
+      "type": "gradient",
+      "colors": ["#00F5A0", "#00D9F5"],
+      "direction": "diagonal",
+      "description": "Diagonal neon mint-to-cyan",
+      "tags": ["neon", "vibrant", "futuristic"]
+    }
+  ]
+}

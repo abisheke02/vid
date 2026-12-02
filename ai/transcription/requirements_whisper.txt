@@ -1,0 +1,9 @@
+# ReelNex Local Whisper Transcription Dependencies
+# Install: pip install -r requirements_whisper.txt
+
+faster-whisper>=1.0.0
+ctranslate2>=4.0.0
+tokenizers>=0.15.0
+huggingface-hub>=0.20.0
+numpy>=1.24.0
+av>=11.0.0

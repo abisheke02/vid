@@ -1,0 +1,121 @@
+{
+  "_meta": {
+    "version": "2.0",
+    "description": "ReelNex Music Generator — Style Presets for MusicGen",
+    "notes": "Each preset defines a prompt and optional generation parameters. CLI --cfg/--temp/--top-k override these values."
+  },
+  "presets": {
+    "corporate": {
+      "prompt": "upbeat corporate background music, professional, clean, motivational, synthesizer and light drums, modern business presentation, positive energy",
+      "description": "Professional, upbeat music for business presentations",
+      "cfg_coef": 3.0,
+      "temperature": 1.0,
+      "top_k": 250,
+      "tags": ["business", "presentation", "upbeat"]
+    },
+    "epic": {
+      "prompt": "epic cinematic orchestral music, powerful timpani drums, soaring strings, heroic brass fanfare, building intensity, triumphant climax, film trailer style",
+      "description": "Dramatic orchestral music for impactful moments",
+      "cfg_coef": 3.5,
+      "temperature": 1.0,
+      "top_k": 250,
+      "tags": ["cinematic", "orchestral", "powerful"]
+    },
+    "chill": {
+      "prompt": "relaxing lo-fi chill beats, soft piano chords, warm analog pads, gentle hip-hop percussion, vinyl crackle, ambient atmosphere, calm and peaceful, study music",
+      "description": "Relaxing lo-fi beats for calm scenes",
+      "cfg_coef": 2.5,
+      "temperature": 0.9,
+      "top_k": 200,
+      "tags": ["relaxing", "ambient", "lofi"]
+    },
+    "dramatic": {
+      "prompt": "dramatic tension music, suspenseful, dark minor key strings, deep sub bass, building anticipation, cinematic thriller, ominous atmosphere",
+      "description": "Suspenseful music for dramatic sequences",
+      "cfg_coef": 3.5,
+      "temperature": 1.0,
+      "top_k": 250,
+      "tags": ["suspense", "thriller", "dark"]
+    },
+    "uplifting": {
+      "prompt": "uplifting inspirational music, acoustic guitar, warm piano, gentle strings, hopeful melody, emotional crescendo, documentary style, heartwarming",
+      "description": "Inspirational music for emotional storytelling",
+      "cfg_coef": 3.0,
+      "temperature": 1.0,
+      "top_k": 250,
+      "tags": ["inspirational", "emotional", "warm"]
+    },
+    "electronic": {
+      "prompt": "modern electronic dance music, energetic synth leads, punchy four-on-the-floor kick, bright arpeggios, sidechained pads, festival energy, progressive build",
+      "description": "High-energy electronic/EDM for dynamic content",
+      "cfg_coef": 3.0,
+      "temperature": 1.1,
+      "top_k": 300,
+      "tags": ["electronic", "edm", "energetic"]
+    },
+    "ambient": {
+      "prompt": "ethereal ambient soundscape, evolving textures, granular synthesis, soft drones, shimmering reverb tails, spatial atmosphere, meditative, Brian Eno style",
+      "description": "Atmospheric ambient textures for backgrounds",
+      "cfg_coef": 2.0,
+      "temperature": 0.85,
+      "top_k": 150,
+      "tags": ["ambient", "atmospheric", "meditative"]
+    },
+    "cinematic": {
+      "prompt": "cinematic film score, full orchestra, emotional strings melody, French horns, harp arpeggios, gentle timpani, sweeping and majestic, Hans Zimmer inspired",
+      "description": "Grand cinematic score for film-quality productions",
+      "cfg_coef": 3.5,
+      "temperature": 1.0,
+      "top_k": 250,
+      "tags": ["cinematic", "film", "orchestral"]
+    },
+    "happy": {
+      "prompt": "happy cheerful music, bright ukulele strumming, clapping percussion, whistling melody, upbeat tempo, playful and fun, sunny day vibes, advertising jingle",
+      "description": "Cheerful, feel-good music for positive content",
+      "cfg_coef": 3.0,
+      "temperature": 1.0,
+      "top_k": 250,
+      "tags": ["happy", "cheerful", "fun"]
+    },
+    "tech": {
+      "prompt": "modern technology music, clean digital synthesizers, minimal techno beats, futuristic sound design, innovation, sleek and sophisticated, startup demo",
+      "description": "Modern tech/innovation music for product demos",
+      "cfg_coef": 3.0,
+      "temperature": 1.0,
+      "top_k": 250,
+      "tags": ["technology", "modern", "innovation"]
+    },
+    "romantic": {
+      "prompt": "romantic beautiful music, solo piano with gentle strings accompaniment, emotional and tender melody, soft dynamics, love theme, wedding style, elegant",
+      "description": "Romantic and tender music for emotional scenes",
+      "cfg_coef": 2.5,
+      "temperature": 0.9,
+      "top_k": 200,
+      "tags": ["romantic", "emotional", "gentle"]
+    },
+    "action": {
+      "prompt": "intense action music, fast tempo, heavy percussion, distorted electric guitar riffs, aggressive bass, adrenaline, chase sequence, video game boss battle",
+      "description": "High-intensity action music for fast-paced scenes",
+      "cfg_coef": 3.5,
+      "temperature": 1.1,
+      "top_k": 300,
+      "tags": ["action", "intense", "fast"]
+    },
+    "nature": {
+      "prompt": "peaceful nature documentary music, gentle acoustic guitar, soft flute melody, light percussion, birdsong atmosphere, organic and earthy, tranquil",
+      "description": "Natural, organic music for nature/documentary content",
+      "cfg_coef": 2.5,
+      "temperature": 0.9,
+      "top_k": 200,
+      "tags": ["nature", "documentary", "peaceful"]
+    },
+    "horror": {
+      "prompt": "dark horror music, dissonant strings, eerie whispers, low rumbling drones, sudden staccato hits, unsettling atmosphere, creeping tension, nightmare",
+      "description": "Dark, unsettling music for horror/thriller content",
+      "cfg_coef": 4.0,
+      "temperature": 1.1,
+      "top_k": 200,
+      "tags": ["horror", "dark", "eerie"]
+    }
+  }
+}

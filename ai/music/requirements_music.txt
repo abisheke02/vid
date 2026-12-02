@@ -1,0 +1,31 @@
+# ═══════════════════════════════════════════════════════════════════
+# ReelNex Music Generator — Python Dependencies
+# Model: facebook/musicgen-medium (Meta AudioCraft)
+#
+# Install:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements_music.txt
+#
+# Note: PyTorch with CUDA is installed separately via setup_music.bat
+#       for proper GPU acceleration. CPU fallback works but is slow.
+# ═══════════════════════════════════════════════════════════════════
+
+# Core ML framework (install CUDA version separately for GPU)
+torch>=2.1.0
+torchaudio>=2.1.0
+
+# Meta AudioCraft (MusicGen)
+audiocraft>=1.3.0
+
+# Audio processing
+scipy>=1.11.0
+numpy>=1.24.0
+soundfile>=0.12.0
+
+# Utilities
+einops>=0.7.0
+transformers>=4.35.0
+encodec>=0.1.1
+
+# Optional: for MP3 export (requires ffmpeg on system)
+# pydub>=0.25.1

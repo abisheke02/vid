@@ -1,0 +1,45 @@
+{
+  "id": "professional",
+  "name": "Professional / Corporate Video",
+  "description": "Clean corporate-style video with lower thirds, smooth transitions, and polished aesthetics",
+  "aspect": "16:9",
+  "duration": { "min": 120, "max": 300, "recommended": 180 },
+  "structure": ["intro", "problem_statement", "solution", "features", "testimonial", "cta"],
+  "style": {
+    "cuts": "smooth",
+    "textStyle": "lower_thirds",
+    "transitions": "crossfade",
+    "musicVolume": 0.1,
+    "speedRamp": false,
+    "fontFamily": "Inter",
+    "fontSize": { "title": 48, "subtitle": 32, "body": 24, "lower_third": 20 },
+    "animation": "slide_in",
+    "pacing": "moderate"
+  },
+  "colorGrade": { "preset": "clean" },
+  "branding": {
+    "logoPosition": "top_right",
+    "logoOpacity": 0.8,
+    "lowerThirds": {
+      "style": "modern_bar",
+      "backgroundColor": "#1a1a2e",
+      "textColor": "#ffffff",
+      "accentColor": "#0066cc",
+      "animateIn": "slide_left",
+      "animateOut": "fade",
+      "duration": 4
+    }
+  },
+  "audio": {
+    "musicGenre": "corporate_ambient",
+    "musicEnergy": "low",
+    "voiceoverStyle": "professional_neutral",
+    "sfx": ["whoosh_transition", "subtle_click", "notification_ding"]
+  },
+  "export": {
+    "resolution": "1920x1080",
+    "fps": 30,
+    "bitrate": "8M",
+    "format": "mp4"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "podcast_clip",
+  "name": "Podcast Clip",
+  "description": "Clean podcast highlight clip with waveform animation, speaker lower thirds, and minimal aesthetic for social sharing",
+  "aspect": "1:1",
+  "aspectVariants": ["1:1", "9:16", "16:9"],
+  "duration": { "min": 30, "max": 120, "recommended": 60 },
+  "structure": ["context_intro", "highlight_clip", "outro_branding"],
+  "style": {
+    "cuts": "minimal",
+    "textStyle": "subtitle_animated",
+    "transitions": "fade",
+    "musicVolume": 0,
+    "speedRamp": false,
+    "fontFamily": "Space Grotesk",
+    "fontSize": { "title": 36, "subtitle": 28, "speaker_name": 24, "timestamp": 18 },
+    "animation": "fade_in",
+    "pacing": "conversational",
+    "waveform": {
+      "enabled": true,
+      "style": "bars",
+      "barCount": 40,
+      "color": "#6c63ff",
+      "colorSecondary": "#a29bfe",
+      "position": "center",
+      "height": 80,
+      "reactivity": "high",
+      "glowEffect": true
+    },
+    "subtitles": {
+      "enabled": true,
+      "style": "word_highlight",
+      "maxWordsPerLine": 6,
+      "highlightColor": "#6c63ff",
+      "backgroundColor": "rgba(0,0,0,0.6)",
+      "position": "bottom_third",
+      "animation": "word_by_word"
+    },
+    "lowerThirds": {
+      "enabled": true,
+      "style": "minimal_line",
+      "showSpeakerPhoto": true,
+      "photoShape": "circle",
+      "nameColor": "#ffffff",
+      "titleColor": "#aaaaaa",
+      "lineColor": "#6c63ff",
+      "animateIn": "slide_up",
+      "duration": 5
+    }
+  },
+  "colorGrade": {
+    "preset": "minimal_dark",
+    "backgroundColor": "#0d0d0d",
+    "contrast": 1.0,
+    "saturation": 0.9
+  },
+  "audio": {
+    "musicGenre": "none",
+    "musicEnergy": "none",
+    "voiceoverStyle": "original_audio",
+    "sfx": [],
+    "normalization": true,
+    "noiseReduction": true,
+    "loudnessTarget": -16
+  },
+  "visual": {
+    "background": "solid_dark",
+    "backgroundGradient": ["#0d0d0d", "#1a1a2e"],
+    "speakerLayout": "centered",
+    "showTimestamp": true,
+    "showProgressBar": true,
+    "progressBarColor": "#6c63ff",
+    "particleEffects": false
+  },
+  "export": {
+    "resolution": "1080x1080",
+    "fps": 30,
+    "bitrate": "6M",
+    "format": "mp4",
+    "variants": [
+      { "name": "square", "aspect": "1:1", "resolution": "1080x1080" },
+      { "name": "vertical", "aspect": "9:16", "resolution": "1080x1920" },
+      { "name": "landscape", "aspect": "16:9", "resolution": "1920x1080" }
+    ]
+  }
+}

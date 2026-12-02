@@ -51,7 +51,7 @@ const PRESETS = {
     vf: [
       "eq=brightness=0.03:contrast=1.08:saturation=1.12",
       "hue=h=-3",
-      "curves=r='0/0 0.5/0.50 1/0.98':b='0/0 0.5/0.51 1/1.02'",
+      "curves=r='0/0 0.5/0.50 1/0.98':b='0/0 0.5/0.51 1/1.0'",
     ].join(","),
   },
 

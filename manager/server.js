@@ -14,7 +14,7 @@ const fs = require("fs");
 const { execSync } = require("child_process");
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 const ROOT = path.join(__dirname, "..");          // d:\reelnex\
 const ASSETS_DIR = path.join(ROOT, "assets");
 const TEMPLATES_DIR = path.join(ROOT, "templates");
@@ -53,9 +53,20 @@ function updateJob(job, patch) {
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
-app.use("/assets", express.static(ASSETS_DIR));
-app.use("/out", express.static(OUT_DIR));
-app.use("/fonts", express.static(path.join(ROOT, "studio", "public", "fonts")));
+
+// no-store: avoids Chrome's ERR_CACHE_OPERATION_NOT_SUPPORTED when a video
+// is fetched both as a full resource and via Range requests (Remotion preview + mediabunny)
+const noCacheStatic = (dir) =>
+  express.static(dir, {
+    etag: false,
+    lastModified: false,
+    cacheControl: false,
+    setHeaders: (res) => res.setHeader("Cache-Control", "no-store"),
+  });
+
+app.use("/assets", noCacheStatic(ASSETS_DIR));
+app.use("/out", noCacheStatic(OUT_DIR));
+app.use("/fonts", noCacheStatic(path.join(ROOT, "studio", "public", "fonts")));
 
 // ─── Multer: save uploaded files directly to assets/ ────────────────────────
 const storage = multer.diskStorage({
@@ -167,6 +178,80 @@ app.get("/api/config", (req, res) => {
   } else {
     res.json({ raw });
   }
+});
+
+// ─── API: Save video.config.js (from manual Editor) ───────────────────────────
+app.post("/api/video-config", (req, res) => {
+  const cfg = req.body;
+  if (!cfg || typeof cfg !== "object") return res.status(400).json({ error: "config object required" });
+
+  try {
+    const scenesJs = (cfg.scenes || []).map(s => `    ${JSON.stringify(s)}`).join(",\n");
+    const overlaysJs = (cfg.overlays || []).map(o => `    ${JSON.stringify(o)}`).join(",\n");
+
+    const configContent = `// ReelNex video config — last saved from the manual Editor
+// Saved: ${new Date().toISOString().slice(0, 19).replace("T", " ")}
+
+export const VIDEO_CONFIG = {
+  title: ${JSON.stringify(cfg.title || "ReelNex Edit")},
+  fps: ${cfg.fps || 30},
+  width: ${cfg.width || 1080},
+  height: ${cfg.height || 1920},
+
+  colorGrade: ${JSON.stringify(cfg.colorGrade || null)},
+
+  duration: ${cfg.duration || 0},
+  sourceAudio: ${JSON.stringify(cfg.sourceAudio || null)},
+  voiceover: ${JSON.stringify(cfg.voiceover || null)},
+  backgroundMusic: ${JSON.stringify(cfg.backgroundMusic || null)},
+
+  scenes: [
+${scenesJs}
+  ],
+
+  overlays: [
+${overlaysJs}
+  ],
+};
+`;
+    const configPath = path.join(ROOT, "studio", "src", "video.config.js");
+    fs.writeFileSync(configPath, configContent, "utf8");
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ─── API: Render final video from current video.config.js ─────────────────────
+app.post("/api/render-final", (req, res) => {
+  res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
+  const send = (status, message, progress) =>
+    res.write(`data: ${JSON.stringify({ status, message, progress })}\n\n`);
+
+  const remotion = path.join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "remotion.cmd" : "remotion");
+  const outputName = `edit_${Date.now()}.mp4`;
+  const outputPath = path.join(OUT_DIR, outputName);
+
+  send("running", "Rendering final video from your edits...", 10);
+  const { spawn } = require("child_process");
+  const proc = spawn(remotion, ["render", "studio/src/index.jsx", "DanceVideoTemplate", outputPath], { cwd: ROOT });
+
+  proc.stderr.on("data", (d) => {
+    const line = d.toString();
+    const m = line.match(/(\d+)%/);
+    if (m) send("running", "Rendering...", Math.min(95, parseInt(m[1], 10)));
+  });
+
+  proc.on("close", (code) => {
+    if (code === 0 && fs.existsSync(outputPath)) {
+      const sizeMB = (fs.statSync(outputPath).size / 1e6).toFixed(1);
+      send("done", "Render complete!", 100);
+      res.write(`data: ${JSON.stringify({ status: "done", outputUrl: `/out/${outputName}`, sizeMB })}\n\n`);
+    } else {
+      send("error", `Render failed (exit code ${code})`, null);
+    }
+    res.end();
+  });
 });
 
 // ─── API: Apply AI grade ──────────────────────────────────────────────────────
@@ -503,7 +588,7 @@ app.post("/api/reel-pipeline", async (req, res) => {
     }
 
     // Step 2: Cut plan
-    send("cut-plan", "running", "Analysing with Claude — removing fillers & silences...", 40);
+    send("cut-plan", "running", "Analysing with AI — removing fillers & silences...", 40);
     const { buildCutPlan, applyCuts } = require(path.join(SCRIPTS_DIR, "cut-planner.js"));
     const cutPlan = await buildCutPlan(transcriptPath, { maxDuration, lang });
     send("cut-plan", "done", `Cut plan ready — ${cutPlan.fillerCount || 0} fillers removed`, 55, { cutPlan });
@@ -541,11 +626,50 @@ app.post("/api/reel-pipeline", async (req, res) => {
       fs.copyFileSync(transcriptPath, remappedTranscriptPath);
     }
 
+    // Step 3.5: B-roll cutaways (best-effort — never fails the whole pipeline)
+    send("broll", "running", "Finding B-roll cutaways...", 72);
+    let brollCount = 0;
+    let brollFailed = false;
+    let subtitleInput = cutOutput;
+    const brollDir = path.join(OUT_DIR, "broll_temp", job.id);
+    try {
+      const { buildBrollPlan } = require(path.join(SCRIPTS_DIR, "broll-planner.js"));
+      const brollPlan = await buildBrollPlan(remappedTranscriptPath, { lang });
+
+      if (brollPlan.length && process.env.PEXELS_API_KEY) {
+        const { fetchBroll } = require(path.join(SCRIPTS_DIR, "ai-broll-bridge.js"));
+        const fetched = [];
+        for (let i = 0; i < brollPlan.length; i++) {
+          const b = brollPlan[i];
+          const r = await fetchBroll(b.keyword, b.timestamp, i, {
+            destDir: brollDir, namePrefix: name, clipLength: b.duration,
+          });
+          if (r.status === "ok") fetched.push({ path: r.path, timestamp: b.timestamp, duration: b.duration });
+        }
+        if (fetched.length) {
+          const { insertBrollCutaways } = require(path.join(SCRIPTS_DIR, "broll-composite.js"));
+          const brollOutput = path.join(OUT_DIR, `${name}_broll.mp4`);
+          insertBrollCutaways(cutOutput, fetched, brollOutput);
+          subtitleInput = brollOutput;
+          brollCount = fetched.length;
+        }
+      }
+    } catch (brollErr) {
+      brollFailed = true;
+      console.error("B-roll step failed, continuing without cutaways:", String(brollErr.message).slice(0, 400));
+    } finally {
+      try { fs.rmSync(brollDir, { recursive: true, force: true }); } catch {}
+    }
+    send("broll", "done",
+      brollCount ? `Inserted ${brollCount} B-roll cutaway(s)`
+      : brollFailed ? "B-roll skipped (error — see server log)"
+      : "No B-roll cutaways added", 74);
+
     // Step 4: Burn subtitles (using remapped timestamps)
     send("subtitle", "running", `Burning ${lang.toUpperCase()} subtitles (${style} style)...`, 75);
     const { renderSubtitles } = require(path.join(SCRIPTS_DIR, "subtitle.js"));
     const subtitleOutput = path.join(OUT_DIR, `${name}_subtitled.mp4`);
-    await renderSubtitles(cutOutput, remappedTranscriptPath, { lang, style, preset, out: subtitleOutput });
+    await renderSubtitles(subtitleInput, remappedTranscriptPath, { lang, style, preset, out: subtitleOutput });
     send("subtitle", "done", `Subtitles burned`, 88);
 
     // Step 5: Colour grade
@@ -753,6 +877,11 @@ app.get("/history", (req, res) => {
 // ─── Billing (Razorpay) ───────────────────────────────────────────────────────
 const { mountBillingRoutes } = require(path.join(SCRIPTS_DIR, "billing.js"));
 mountBillingRoutes(app);
+
+// ─── Avatar Studio / Prompt-to-Video routes ───────────────────────────────────
+// Mounted after the routes above so this app's own /api/jobs (line ~587) keeps
+// priority over routes_avatar.js's duplicate — everything else here is unique.
+app.use("/api", require("./routes_avatar"));
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 app.listen(PORT, () => {

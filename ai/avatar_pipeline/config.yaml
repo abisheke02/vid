@@ -1,0 +1,54 @@
+# ReelNex Avatar Pipeline Configuration
+# Edit these defaults or override via command line / JSON config
+
+# Default settings
+defaults:
+  language: ta           # ta=Tamil, en=English, hi=Hindi
+  aspect_ratio: "9:16"   # 9:16 (Reels), 16:9 (YouTube), 1:1 (Feed)
+  background: "#1B3A5C"  # Dark blue (ITPL brand)
+  speed: 1.0             # Speech speed (0.8=slow, 1.0=normal, 1.2=fast)
+
+# Avatar library
+avatars:
+  male_professional:
+    photo: "../lipsync/avatars/male_professional.png"
+    description: "Professional Indian male, 30s, formal"
+  female_professional:
+    photo: "../lipsync/avatars/female_professional.png"
+    description: "Professional Indian female, 25-30, formal"
+  # Add more avatars here...
+
+# Voice library
+voices:
+  tamil_male_default:
+    sample: "../tts/voices/tamil_male_01.wav"
+    language: ta
+    description: "Default Tamil male voice (confident, clear)"
+  english_male_default:
+    sample: null  # Uses F5-TTS default
+    language: en
+    description: "Default English male voice"
+  # Add custom cloned voices here...
+
+# Pipeline settings
+pipeline:
+  temp_dir: "../../out/temp_pipeline"
+  output_dir: "../../out"
+  cleanup_temp: true      # Delete temp files after completion
+  max_scene_duration: 30  # Split scenes longer than this (seconds)
+  transition: "none"      # none, fade, flash (between scenes)
+  
+# Quality settings
+quality:
+  video_codec: "libx264"
+  crf: 18                 # 18=near-lossless, 23=default, 28=small file
+  audio_bitrate: "192k"
+  fps: 30
+  resolution_override: null  # null = keep from lipsync output
+
+# Music settings (for future integration)
+music:
+  enabled: false
+  volume: 0.15            # 15% volume
+  fade_in: 1.0            # seconds
+  fade_out: 2.0           # seconds

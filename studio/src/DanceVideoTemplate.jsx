@@ -12,17 +12,20 @@ import {
 } from "remotion";
 import { VIDEO_CONFIG } from "./video.config.js";
 
+// Manager server origin (assets/fonts). Change here if the Manager port changes.
+import { MANAGER_ORIGIN } from "./manager-origin.js";
+
 // ─── FONT INJECTION ───────────────────────────────────────────────────────────
 const FontFaces = () => (
   <style>{`
     @font-face {
       font-family: 'Noto Sans Tamil';
-      src: url('http://localhost:3001/fonts/NotoSansTamil-400.woff2') format('woff2');
+      src: url('${MANAGER_ORIGIN}/fonts/NotoSansTamil-400.woff2') format('woff2');
       font-weight: 400; font-style: normal;
     }
     @font-face {
       font-family: 'Noto Sans Tamil';
-      src: url('http://localhost:3001/fonts/NotoSansTamil-700.woff2') format('woff2');
+      src: url('${MANAGER_ORIGIN}/fonts/NotoSansTamil-700.woff2') format('woff2');
       font-weight: 700; font-style: normal;
     }
   `}</style>
@@ -41,7 +44,7 @@ const STYLES = {
 // ─── URL HELPER ───────────────────────────────────────────────────────────────
 const toUrl = (src) => {
   if (!src || src.startsWith("http")) return src;
-  return `http://localhost:3001/${src.replace(/^\.\//, "")}`;
+  return `${MANAGER_ORIGIN}/${src.replace(/^\.\//, "")}`;
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

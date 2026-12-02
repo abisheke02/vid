@@ -1,0 +1,171 @@
+{
+  "version": "2.0",
+  "engine": "numpy_dsp",
+  "description": "ReelNex SFX Library — Category definitions for sound effect generation",
+  "categories": {
+    "transitions": {
+      "label": "Transitions & Whooshes",
+      "description": "Scene change and movement sounds",
+      "icon": "💨",
+      "types": {
+        "whoosh": {
+          "synth_type": "whoosh",
+          "description": "Fast swoosh/transition sound — filtered noise sweep",
+          "default_duration": 1.0,
+          "intensity_range": [0.3, 1.0],
+          "tags": ["transition", "swoosh", "sweep", "movement", "cinematic"],
+          "use_cases": ["scene transitions", "text reveals", "logo animations", "swipe effects"]
+        },
+        "transition": {
+          "synth_type": "transition",
+          "description": "Frequency sweep — smooth scene change/wipe",
+          "default_duration": 1.5,
+          "intensity_range": [0.3, 0.9],
+          "tags": ["transition", "sweep", "wipe", "scene change"],
+          "use_cases": ["scene wipes", "title cards", "chapter breaks", "mood shifts"]
+        }
+      }
+    },
+    "ui_feedback": {
+      "label": "UI & Feedback",
+      "description": "Interface interaction sounds",
+      "icon": "🖱️",
+      "types": {
+        "click": {
+          "synth_type": "click",
+          "description": "Short impulse — button press/tap feedback",
+          "default_duration": 0.15,
+          "intensity_range": [0.2, 0.8],
+          "tags": ["click", "tap", "button", "UI", "interface"],
+          "use_cases": ["button presses", "menu selections", "toggle switches", "tab clicks"]
+        },
+        "notification": {
+          "synth_type": "notification",
+          "description": "Pleasant chime — alerts and notifications",
+          "default_duration": 0.8,
+          "intensity_range": [0.3, 0.9],
+          "tags": ["notification", "alert", "chime", "bell", "tone"],
+          "use_cases": ["notifications", "achievements", "message alerts", "level complete"]
+        }
+      }
+    },
+    "impacts": {
+      "label": "Impacts & Hits",
+      "description": "Dramatic emphasis and hit sounds",
+      "icon": "💥",
+      "types": {
+        "impact": {
+          "synth_type": "impact",
+          "description": "Deep hit/boom — cinematic emphasis",
+          "default_duration": 1.0,
+          "intensity_range": [0.4, 1.0],
+          "tags": ["impact", "hit", "boom", "bass", "dramatic"],
+          "use_cases": ["title reveals", "dramatic moments", "bass drops", "logo slams"]
+        }
+      }
+    },
+    "builders": {
+      "label": "Risers & Builders",
+      "description": "Tension and anticipation sounds",
+      "icon": "📈",
+      "types": {
+        "rise": {
+          "synth_type": "rise",
+          "description": "Ascending riser — tension/anticipation build",
+          "default_duration": 2.0,
+          "intensity_range": [0.3, 1.0],
+          "tags": ["riser", "build", "tension", "anticipation", "ascending"],
+          "use_cases": ["countdown sequences", "reveal buildups", "tension moments", "before drops"]
+        }
+      }
+    },
+    "ai_extended": {
+      "label": "AI-Generated (Extended)",
+      "description": "Sounds requiring AI model — not available with synthesizer alone",
+      "icon": "🤖",
+      "requires_ai": true,
+      "types": {
+        "nature": {
+          "prompt": "gentle nature ambience, birds chirping, soft wind through leaves",
+          "description": "Nature ambience — birds, wind, outdoor atmosphere",
+          "default_duration": 10.0,
+          "tags": ["nature", "ambience", "birds", "wind", "outdoor"],
+          "use_cases": ["background ambience", "nature documentaries", "relaxation content"],
+          "fallback_synth": "whoosh"
+        },
+        "glitch": {
+          "prompt": "digital glitch sound effect, electronic distortion, data corruption",
+          "description": "Digital glitch — electronic distortion",
+          "default_duration": 2.0,
+          "tags": ["glitch", "digital", "error", "distortion", "tech"],
+          "use_cases": ["tech intros", "error states", "cyberpunk aesthetics"],
+          "fallback_synth": "click"
+        },
+        "typing": {
+          "prompt": "mechanical keyboard typing sounds, multiple key presses, clicky",
+          "description": "Keyboard typing — mechanical switch sounds",
+          "default_duration": 5.0,
+          "tags": ["typing", "keyboard", "mechanical", "office"],
+          "use_cases": ["coding sequences", "hacker montages", "text input visualization"],
+          "fallback_synth": "click"
+        },
+        "rain": {
+          "prompt": "rain falling on a window, gentle rainfall, ambient, soothing",
+          "description": "Rain — rainfall ambience",
+          "default_duration": 10.0,
+          "tags": ["rain", "weather", "ambience", "water"],
+          "use_cases": ["mood setting", "relaxation", "weather scenes"],
+          "fallback_synth": "whoosh"
+        },
+        "explosion": {
+          "prompt": "distant explosion boom, powerful detonation, rumble aftermath",
+          "description": "Explosion — detonation with rumble",
+          "default_duration": 3.0,
+          "tags": ["explosion", "boom", "blast", "destruction"],
+          "use_cases": ["action sequences", "dramatic reveals", "game effects"],
+          "fallback_synth": "impact"
+        }
+      }
+    }
+  },
+  "presets": {
+    "video_intro": {
+      "label": "Video Intro Pack",
+      "description": "Common sounds for video introductions",
+      "sounds": [
+        {"type": "rise", "duration": 2.0, "intensity": 0.8},
+        {"type": "impact", "duration": 1.5, "intensity": 0.9},
+        {"type": "whoosh", "duration": 0.8, "intensity": 0.6}
+      ]
+    },
+    "ui_kit": {
+      "label": "UI Sound Kit",
+      "description": "Interface feedback sounds",
+      "sounds": [
+        {"type": "click", "duration": 0.1, "intensity": 0.5},
+        {"type": "click", "duration": 0.15, "intensity": 0.7},
+        {"type": "notification", "duration": 0.6, "intensity": 0.6},
+        {"type": "notification", "duration": 1.0, "intensity": 0.8}
+      ]
+    },
+    "cinematic": {
+      "label": "Cinematic Essentials",
+      "description": "Film-quality transition and emphasis sounds",
+      "sounds": [
+        {"type": "whoosh", "duration": 1.0, "intensity": 0.7},
+        {"type": "whoosh", "duration": 0.5, "intensity": 0.9},
+        {"type": "transition", "duration": 2.0, "intensity": 0.6},
+        {"type": "impact", "duration": 2.0, "intensity": 1.0},
+        {"type": "rise", "duration": 3.0, "intensity": 0.8}
+      ]
+    }
+  },
+  "settings": {
+    "default_sample_rate": 44100,
+    "default_bit_depth": 16,
+    "default_intensity": 0.7,
+    "output_format": "wav",
+    "max_duration_synth": 10.0,
+    "max_duration_ai": 30.0
+  }
+}

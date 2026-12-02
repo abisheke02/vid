@@ -128,7 +128,10 @@ function trimClip(inputPath, outputPath, durationSec = 3) {
 }
 
 // ─── Fetch one B-roll clip for a keyword ─────────────────────────────────────
-async function fetchBroll(keyword, timestamp, index) {
+// destDir/namePrefix let callers (e.g. the manager pipeline) namespace clips
+// per-job instead of colliding on the shared assets/broll_N.mp4 CLI default.
+async function fetchBroll(keyword, timestamp, index, opts = {}) {
+  const { destDir = ASSETS_DIR, namePrefix = "broll", clipLength = 3 } = opts;
   console.log(`\n[${index + 1}] Searching Pexels: "${keyword}"...`);
 
   const result = await pexelsSearch(keyword);
@@ -147,10 +150,10 @@ async function fetchBroll(keyword, timestamp, index) {
     return { keyword, timestamp, status: "no_file" };
   }
 
+  fs.mkdirSync(destDir, { recursive: true });
   const ext      = fileObj.link.includes(".mp4") ? "mp4" : "mp4";
-  const rawPath  = path.join(ASSETS_DIR, `broll_${index + 1}_raw.${ext}`);
-  const finalPath = path.join(ASSETS_DIR, `broll_${index + 1}.mp4`);
-  const relPath  = `./assets/broll_${index + 1}.mp4`;
+  const rawPath  = path.join(destDir, `${namePrefix}_${index + 1}_raw.${ext}`);
+  const finalPath = path.join(destDir, `${namePrefix}_${index + 1}.mp4`);
 
   console.log(`  Found: "${video.user.name}" — ${video.duration}s | ${fileObj.width}x${fileObj.height}`);
   console.log(`  Downloading...`);
@@ -159,14 +162,15 @@ async function fetchBroll(keyword, timestamp, index) {
   const sizeMB = (fs.statSync(rawPath).size / 1024 / 1024).toFixed(1);
   console.log(`  Downloaded: ${sizeMB} MB`);
 
-  console.log(`  Trimming to 3s...`);
-  trimClip(rawPath, finalPath, 3);
-  console.log(`  Done → ${relPath}`);
+  console.log(`  Trimming to ${clipLength}s...`);
+  trimClip(rawPath, finalPath, clipLength);
+  console.log(`  Done → ${finalPath}`);
 
   return {
     keyword,
     timestamp,
-    clip: relPath,
+    clip: destDir === ASSETS_DIR ? `./assets/${path.basename(finalPath)}` : finalPath,
+    path: finalPath, // absolute path, always populated regardless of destDir
     source: `Pexels — ${video.user.name}`,
     pexels_url: video.url,
     status: "ok",
@@ -285,4 +289,8 @@ async function main() {
   insertBrollsIntoConfig(results);
 }
 
-main().catch(e => { console.error("Error:", e.message); process.exit(1); });
+if (require.main === module) {
+  main().catch(e => { console.error("Error:", e.message); process.exit(1); });
+}
+
+module.exports = { fetchBroll, pexelsSearch, pickVideoFile };

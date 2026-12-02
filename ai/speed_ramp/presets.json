@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "description": "ReelNex Speed & Motion Effects Presets",
+    "usage": "python speed_effects.py --input <file> --preset <name> --output <file>"
+  },
+
+  "dramatic_slowmo": {
+    "description": "Dramatic slow motion (0.25x) with minterpolate smoothing",
+    "effect": "slow_motion",
+    "factor": 0.25,
+    "keep_audio": false
+  },
+
+  "smooth_slowmo": {
+    "description": "Smooth slow motion (0.5x)",
+    "effect": "slow_motion",
+    "factor": 0.5,
+    "keep_audio": true
+  },
+
+  "gentle_slowmo": {
+    "description": "Gentle slow motion (0.75x) — subtle dramatic feel",
+    "effect": "slow_motion",
+    "factor": 0.75,
+    "keep_audio": true
+  },
+
+  "speed_2x": {
+    "description": "Double speed playback",
+    "effect": "speed_up",
+    "factor": 2.0,
+    "keep_audio": true
+  },
+
+  "speed_3x": {
+    "description": "Triple speed playback",
+    "effect": "speed_up",
+    "factor": 3.0,
+    "keep_audio": true
+  },
+
+  "timelapse_4x": {
+    "description": "Timelapse at 4x (no audio)",
+    "effect": "timelapse",
+    "factor": 4.0,
+    "fps": 30
+  },
+
+  "timelapse_8x": {
+    "description": "Fast timelapse at 8x (no audio)",
+    "effect": "timelapse",
+    "factor": 8.0,
+    "fps": 30
+  },
+
+  "timelapse_16x": {
+    "description": "Hyper timelapse at 16x (no audio)",
+    "effect": "timelapse",
+    "factor": 16.0,
+    "fps": 30
+  },
+
+  "ramp_to_slow": {
+    "description": "Speed ramp from normal to slow (1.0x → 0.25x)",
+    "effect": "speed_ramp",
+    "ramp_start": 1.0,
+    "ramp_end": 0.25,
+    "keep_audio": false
+  },
+
+  "ramp_to_fast": {
+    "description": "Speed ramp from normal to fast (1.0x → 4.0x)",
+    "effect": "speed_ramp",
+    "ramp_start": 1.0,
+    "ramp_end": 4.0,
+    "keep_audio": false
+  },
+
+  "ramp_fast_to_slow": {
+    "description": "Speed ramp from fast to slow (2.0x → 0.5x)",
+    "effect": "speed_ramp",
+    "ramp_start": 2.0,
+    "ramp_end": 0.5,
+    "keep_audio": false
+  },
+
+  "ramp_slow_to_fast": {
+    "description": "Speed ramp from slow to fast (0.5x → 2.0x)",
+    "effect": "speed_ramp",
+    "ramp_start": 0.5,
+    "ramp_end": 2.0,
+    "keep_audio": false
+  },
+
+  "reverse_clip": {
+    "description": "Reverse video playback",
+    "effect": "reverse",
+    "keep_audio": true
+  },
+
+  "freeze_start": {
+    "description": "Freeze first frame for 3 seconds",
+    "effect": "freeze_frame",
+    "timestamp": 0.0,
+    "freeze_duration": 3.0
+  },
+
+  "cinematic_zoom": {
+    "description": "Cinematic Ken Burns zoom in (image/video, 16:9)",
+    "effect": "ken_burns",
+    "direction": "zoom_in",
+    "duration": 8.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "cinematic_zoom_out": {
+    "description": "Cinematic Ken Burns zoom out (image/video, 16:9)",
+    "effect": "ken_burns",
+    "direction": "zoom_out",
+    "duration": 8.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "reel_zoom_in": {
+    "description": "Ken Burns zoom in for Reels/Shorts (9:16 vertical)",
+    "effect": "ken_burns",
+    "direction": "zoom_in",
+    "duration": 5.0,
+    "fps": 30,
+    "output_width": 1080,
+    "output_height": 1920,
+    "easing": "linear"
+  },
+
+  "reel_zoom_out": {
+    "description": "Ken Burns zoom out for Reels/Shorts (9:16 vertical)",
+    "effect": "ken_burns",
+    "direction": "zoom_out",
+    "duration": 5.0,
+    "fps": 30,
+    "output_width": 1080,
+    "output_height": 1920,
+    "easing": "linear"
+  },
+
+  "pan_left_to_right": {
+    "description": "Ken Burns pan left to right (landscape)",
+    "effect": "ken_burns",
+    "direction": "pan_right",
+    "duration": 6.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "linear"
+  },
+
+  "pan_right_to_left": {
+    "description": "Ken Burns pan right to left (landscape)",
+    "effect": "ken_burns",
+    "direction": "pan_left",
+    "duration": 6.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "linear"
+  },
+
+  "pan_up_reveal": {
+    "description": "Ken Burns tilt up reveal",
+    "effect": "ken_burns",
+    "direction": "pan_up",
+    "duration": 5.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "pan_down_reveal": {
+    "description": "Ken Burns tilt down reveal",
+    "effect": "ken_burns",
+    "direction": "pan_down",
+    "duration": 5.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "drift_zoom_cinematic": {
+    "description": "Slow drift with subtle zoom — documentary style",
+    "effect": "ken_burns",
+    "direction": "drift_zoom",
+    "duration": 10.0,
+    "fps": 24,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "focus_top_left": {
+    "description": "Zoom into top-left quadrant",
+    "effect": "ken_burns",
+    "direction": "zoom_in_top_left",
+    "duration": 6.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "focus_top_right": {
+    "description": "Zoom into top-right quadrant",
+    "effect": "ken_burns",
+    "direction": "zoom_in_top_right",
+    "duration": 6.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "focus_bottom_left": {
+    "description": "Zoom into bottom-left quadrant",
+    "effect": "ken_burns",
+    "direction": "zoom_in_bottom_left",
+    "duration": 6.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "focus_bottom_right": {
+    "description": "Zoom into bottom-right quadrant",
+    "effect": "ken_burns",
+    "direction": "zoom_in_bottom_right",
+    "duration": 6.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "easing": "ease_in_out"
+  },
+
+  "square_zoom_in": {
+    "description": "Ken Burns zoom in for square (1:1) — Instagram posts",
+    "effect": "ken_burns",
+    "direction": "zoom_in",
+    "duration": 5.0,
+    "fps": 30,
+    "output_width": 1080,
+    "output_height": 1080,
+    "easing": "linear"
+  },
+
+  "slideshow_zoom": {
+    "description": "Gentle zoom for photo slideshows (5s per image)",
+    "effect": "ken_burns",
+    "direction": "zoom_in",
+    "duration": 5.0,
+    "fps": 30,
+    "output_width": 1920,
+    "output_height": 1080,
+    "start_scale": 1.0,
+    "end_scale": 1.15,
+    "easing": "linear"
+  }
+}

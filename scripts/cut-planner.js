@@ -11,8 +11,7 @@
  */
 const fs   = require("fs");
 const path = require("path");
-const Anthropic = require("@anthropic-ai/sdk");
-const OpenAI = require("openai");
+const { completeJSON } = require("./llm");
 
 const ROOT = path.join(__dirname, "..");
 
@@ -30,10 +29,7 @@ async function buildCutPlan(transcriptPath, opts = {}) {
   const { maxDuration = 60, silenceThreshold = 0.4, lang = "ta" } = opts;
   const transcript = JSON.parse(fs.readFileSync(transcriptPath, "utf8"));
 
-  require("dotenv").config({ path: path.join(ROOT, ".env") });
-  const client = new Anthropic.default({ apiKey: process.env.ANTHROPIC_API_KEY });
-
-  // Build a compact word list for Claude (start, end, word)
+  // Build a compact word list for the LLM (start, end, word)
   const wordList = transcript.words
     .filter(w => w.type !== "spacing")
     .map(w => `${w.start.toFixed(2)}-${w.end.toFixed(2)}: ${w.word}`)
@@ -66,39 +62,43 @@ Output format:
 
   const userContent = `Language: ${lang}\nTotal duration: ${transcript.duration?.toFixed(1) || "unknown"}s\n\nWord timestamps:\n${wordList}`;
 
-  let raw;
-  try {
-    console.log(`[1/2] Sending ${transcript.words.length} words to Claude for cut analysis...`);
-    const response = await client.messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 4096,
-      system: systemPrompt,
-      messages: [{ role: "user", content: userContent }],
-    });
-    raw = response.content[0].text.trim();
-    console.log("      (Claude)");
-  } catch (claudeErr) {
-    console.log(`      Claude unavailable: ${claudeErr.message.slice(0, 80)}`);
-    console.log("      Falling back to GPT-4o...");
-    const oai = new OpenAI.default({ apiKey: process.env.OPENAI_API_KEY });
-    const resp = await oai.chat.completions.create({
-      model: "gpt-4o",
-      max_tokens: 4096,
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user",   content: userContent },
-      ],
-      response_format: { type: "json_object" },
-    });
-    raw = resp.choices[0].message.content;
-    console.log("      (GPT-4o fallback)");
-  }
+  console.log(`[1/2] Sending ${transcript.words.length} words to the LLM for cut analysis...`);
+  const { text: raw, provider } = await completeJSON({ system: systemPrompt, user: userContent, maxTokens: 4096 });
+  console.log(`      (${provider})`);
 
   // Extract JSON even if model wraps it in markdown
   const jsonMatch = raw.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error("AI did not return valid JSON cut plan");
 
   const cutPlan = JSON.parse(jsonMatch[0]);
+
+  // Never trust the AI's self-reported totalOutputDuration or assume it honored
+  // maxDuration — LLMs sometimes miscompute the sum of their own segments, and
+  // don't always respect the stated cap. Verify and enforce both server-side.
+  const actualDuration = (cutPlan.keep || []).reduce((sum, s) => sum + (s.end - s.start), 0);
+  if (Math.abs(actualDuration - (cutPlan.totalOutputDuration || 0)) > 1) {
+    console.log(`      Warning: AI reported totalOutputDuration=${cutPlan.totalOutputDuration}s but keep segments actually sum to ${actualDuration.toFixed(1)}s`);
+  }
+  if (actualDuration > maxDuration) {
+    console.log(`      Warning: cut plan (${actualDuration.toFixed(1)}s) exceeds maxDuration (${maxDuration}s) — trimming to fit`);
+    let running = 0;
+    const trimmedKeep = [];
+    for (const seg of cutPlan.keep) {
+      const segDur = seg.end - seg.start;
+      if (running + segDur <= maxDuration) {
+        trimmedKeep.push(seg);
+        running += segDur;
+      } else {
+        const remaining = maxDuration - running;
+        if (remaining > 0.5) trimmedKeep.push({ ...seg, end: seg.start + remaining, reason: (seg.reason || "") + " (trimmed to fit maxDuration)" });
+        break;
+      }
+    }
+    cutPlan.keep = trimmedKeep;
+    cutPlan.totalOutputDuration = trimmedKeep.reduce((sum, s) => sum + (s.end - s.start), 0);
+  } else {
+    cutPlan.totalOutputDuration = actualDuration;
+  }
 
   // Save cut plan
   const name     = path.basename(transcriptPath, ".transcript.json");

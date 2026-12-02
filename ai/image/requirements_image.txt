@@ -1,0 +1,26 @@
+# ReelNex AI Image Generation Dependencies
+# Install: pip install -r requirements_image.txt
+#
+# NOTE: PyTorch should already be installed via setup_image.bat
+# If not, install separately:
+#   CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   CUDA: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# Core — SDXL-Turbo pipeline
+diffusers>=0.25.0
+transformers>=4.36.0
+accelerate>=0.25.0
+safetensors>=0.4.0
+huggingface-hub>=0.20.0
+
+# PyTorch (installed separately for CPU/CUDA selection)
+torch>=2.1.0
+
+# Image handling
+Pillow>=10.0.0
+
+# Optional — GPU optimization (install if available)
+# xformers  # Uncomment for memory-efficient attention on NVIDIA GPUs
+
+# Optional — system info for better diagnostics
+psutil>=5.9.0

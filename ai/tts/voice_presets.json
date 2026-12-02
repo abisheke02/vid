@@ -1,0 +1,102 @@
+{
+  "version": "1.0",
+  "description": "ReelNex TTS Voice Presets — Configuration for F5-TTS voice synthesis",
+  "presets": {
+    "tamil_male_confident": {
+      "name": "Tamil Male Confident",
+      "description": "Authoritative male Tamil voice — ideal for educational content, tutorials, and professional narration",
+      "language": "ta",
+      "speed": 1.0,
+      "pitch": "normal",
+      "energy": "high",
+      "sample_file": null,
+      "use_cases": ["tutorials", "educational", "corporate", "announcements"]
+    },
+    "tamil_female_soft": {
+      "name": "Tamil Female Soft",
+      "description": "Gentle, warm female Tamil voice — ideal for storytelling, meditation, and emotional content",
+      "language": "ta",
+      "speed": 0.95,
+      "pitch": "normal",
+      "energy": "medium",
+      "sample_file": null,
+      "use_cases": ["storytelling", "meditation", "audiobooks", "wellness"]
+    },
+    "tamil_male_energetic": {
+      "name": "Tamil Male Energetic",
+      "description": "High-energy male Tamil voice — ideal for promotional videos, reels, and ads",
+      "language": "ta",
+      "speed": 1.1,
+      "pitch": "normal",
+      "energy": "very_high",
+      "sample_file": null,
+      "use_cases": ["ads", "reels", "promos", "social_media"]
+    },
+    "tamil_female_professional": {
+      "name": "Tamil Female Professional",
+      "description": "Clear, professional female Tamil voice — ideal for news, reports, and formal presentations",
+      "language": "ta",
+      "speed": 1.0,
+      "pitch": "normal",
+      "energy": "medium",
+      "sample_file": null,
+      "use_cases": ["news", "reports", "presentations", "formal"]
+    },
+    "english_narrator": {
+      "name": "English Narrator",
+      "description": "Clear English narration voice — slightly fast pace for engaging content delivery",
+      "language": "en",
+      "speed": 1.1,
+      "pitch": "normal",
+      "energy": "medium",
+      "sample_file": null,
+      "use_cases": ["narration", "explainers", "documentaries", "voiceovers"]
+    },
+    "english_conversational": {
+      "name": "English Conversational",
+      "description": "Natural conversational English voice — relaxed tone for vlogs and casual content",
+      "language": "en",
+      "speed": 1.0,
+      "pitch": "normal",
+      "energy": "medium",
+      "sample_file": null,
+      "use_cases": ["vlogs", "podcasts", "casual", "interviews"]
+    },
+    "hindi_professional": {
+      "name": "Hindi Professional",
+      "description": "Clear, professional Hindi voice — suitable for corporate and educational Hindi content",
+      "language": "hi",
+      "speed": 1.0,
+      "pitch": "normal",
+      "energy": "medium",
+      "sample_file": null,
+      "use_cases": ["corporate", "educational", "news", "formal"]
+    },
+    "hindi_casual": {
+      "name": "Hindi Casual",
+      "description": "Friendly casual Hindi voice — ideal for social media and informal content",
+      "language": "hi",
+      "speed": 1.05,
+      "pitch": "normal",
+      "energy": "high",
+      "sample_file": null,
+      "use_cases": ["social_media", "reels", "casual", "entertainment"]
+    },
+    "tanglish_youth": {
+      "name": "Tanglish Youth",
+      "description": "Mixed Tamil-English voice with natural code-switching — for Gen-Z content and tech reviews",
+      "language": "tanglish",
+      "speed": 1.05,
+      "pitch": "normal",
+      "energy": "high",
+      "sample_file": null,
+      "use_cases": ["tech_reviews", "social_media", "youth", "gaming"]
+    }
+  },
+  "defaults": {
+    "ta": "tamil_male_confident",
+    "en": "english_narrator",
+    "hi": "hindi_professional",
+    "tanglish": "tanglish_youth"
+  }
+}

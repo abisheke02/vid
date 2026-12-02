@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avatar Studio — ReelNex</title>
+  <link rel="stylesheet" href="/css/avatar-studio.css">
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<div class="sidebar">
+  <div class="sidebar-logo">RN</div>
+
+  <a href="/" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+    <span class="tooltip">Home</span>
+  </a>
+  <a href="/avatar.html" class="nav-item active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+    <span class="tooltip">Avatar Studio</span>
+  </a>
+  <a href="/create-video.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8l6 4-6 4V8z"/></svg>
+    <span class="tooltip">Prompt→Video</span>
+  </a>
+  <a href="/editor.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="4" rx="1"/><rect x="3" y="14" width="10" height="4" rx="1"/><path d="M9 10v4M17 10v4"/></svg>
+    <span class="tooltip">Editor</span>
+  </a>
+  <a href="/history" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+    <span class="tooltip">History</span>
+  </a>
+  <a href="/pricing" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.1 12.9 3.4A2 2 0 0 0 11.4 3H4a1 1 0 0 0-1 1v7.4c0 .5.2 1 .6 1.4l8.7 8.7a2 2 0 0 0 2.8 0l5.5-5.5a2 2 0 0 0 0-2.9Z"/><circle cx="8" cy="8" r="1.5"/></svg>
+    <span class="tooltip">Pricing</span>
+  </a>
+
+  <div class="sidebar-bottom">
+    <div id="api-status"></div>
+    <a href="http://localhost:3002" target="_blank" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      <span class="tooltip">Open Preview</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<div class="app-main">
+<main class="container">
+  <div class="page-header">
+    <h1>🎭 <span class="accent">Avatar</span> Studio</h1>
+    <p>Write a script → AI generates speech, animates lip-sync, delivers a finished video</p>
+  </div>
+
+  <!-- ─── Script ─── -->
+  <div class="card">
+    <div class="card-title">Script & Language</div>
+    <div class="form-group">
+      <label class="form-label">Script</label>
+      <textarea class="form-textarea" id="script-input" placeholder="Type or paste the script your avatar will speak…&#10;&#10;Supports Tamil, English, Hindi, Telugu, Kannada, Malayalam."></textarea>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="form-label">Language</label>
+        <select class="form-select" id="lang-select">
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="te">Telugu (తెలుగు)</option>
+          <option value="kn">Kannada (ಕನ್ನಡ)</option>
+          <option value="ml">Malayalam (മലയാളം)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Voice</label>
+        <select class="form-select" id="voice-select">
+          <option value="">Auto-select</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Aspect Ratio</label>
+        <select class="form-select" id="aspect-select">
+          <option value="9:16">9:16 (Reels / Shorts)</option>
+          <option value="16:9">16:9 (Landscape)</option>
+          <option value="1:1">1:1 (Square)</option>
+          <option value="4:5">4:5 (Instagram)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Avatar Photos ─── -->
+  <div class="card">
+    <div class="card-title">Select Avatar Photo</div>
+    <p style="font-size:13px;color:var(--text-sec);margin-bottom:12px;">Pick an avatar or upload a new face photo (JPG, PNG, WebP · up to 20 MB)</p>
+    <div class="photo-grid" id="avatar-grid"></div>
+    <input type="file" id="avatar-file" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.m4v,.webm" style="display:none" onchange="uploadAvatar(this)">
+  </div>
+
+  <!-- ─── Voice Samples ─── -->
+  <div class="card">
+    <div class="card-title">Voice Samples</div>
+    <p style="font-size:13px;color:var(--text-sec);margin-bottom:12px;">Select a cloned voice or upload a new sample (WAV, MP3, M4A · up to 50 MB)</p>
+    <div class="photo-grid" id="voice-grid"></div>
+    <input type="file" id="voice-file" accept=".wav,.mp3,.m4a,.ogg,.flac" style="display:none" onchange="uploadVoice(this)">
+  </div>
+
+  <!-- ─── Settings ─── -->
+  <div class="card">
+    <div class="card-title">Video Settings</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Background Color</label>
+        <div class="color-row">
+          <div class="color-swatch selected" style="background:#1a1a2e" data-color="#1a1a2e" onclick="pickColor(this)"></div>
+          <div class="color-swatch" style="background:#0a0a0f" data-color="#0a0a0f" onclick="pickColor(this)"></div>
+          <div class="color-swatch" style="background:#1B3A5C" data-color="#1B3A5C" onclick="pickColor(this)"></div>
+          <div class="color-swatch" style="background:#1a472a" data-color="#1a472a" onclick="pickColor(this)"></div>
+          <div class="color-swatch" style="background:#4a1942" data-color="#4a1942" onclick="pickColor(this)"></div>
+          <div class="color-swatch" style="background:#ffffff" data-color="#ffffff" onclick="pickColor(this)"></div>
+          <input type="color" class="color-custom" value="#1a1a2e" onchange="pickCustomColor(this.value)" title="Custom">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Speed</label>
+        <div class="range-wrap">
+          <input type="range" id="speed-range" min="0.5" max="2.0" step="0.1" value="1.0" data-display="speed-val" data-unit="x">
+          <span class="range-val" id="speed-val">1.0x</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Generate ─── -->
+  <div class="gap-row mb-md">
+    <button class="btn btn-primary btn-lg" id="btn-generate" onclick="generateAvatar()">
+      ▶ Generate Avatar Video
+    </button>
+    <button class="btn btn-ghost" onclick="location.reload()">↺ Reset</button>
+  </div>
+
+  <!-- ─── Progress ─── -->
+  <div class="card">
+    <div class="progress-section" id="gen-progress">
+      <div class="card-title">Generation Progress</div>
+      <div class="progress-header">
+        <span class="progress-msg" id="gen-msg">Initializing…</span>
+        <span class="progress-pct" id="gen-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="gen-fill"></div></div>
+
+      <div class="steps">
+        <div class="step"><span class="step-icon">🎙️</span><div class="step-info"><div class="step-name">Text-to-Speech</div><div class="step-msg">Generating audio from script</div></div><span class="step-badge badge-pending">Pending</span></div>
+        <div class="step"><span class="step-icon">👄</span><div class="step-info"><div class="step-name">Lip Sync</div><div class="step-msg">AI avatar animation</div></div><span class="step-badge badge-pending">Pending</span></div>
+        <div class="step"><span class="step-icon">🎬</span><div class="step-info"><div class="step-name">Render</div><div class="step-msg">Compositing final video</div></div><span class="step-badge badge-pending">Pending</span></div>
+        <div class="step"><span class="step-icon">✅</span><div class="step-info"><div class="step-name">Done</div><div class="step-msg">—</div></div><span class="step-badge badge-pending">Pending</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Output ─── -->
+  <div class="output-section" id="gen-output">
+    <div class="card">
+      <div class="card-title">Your Avatar Video</div>
+      <video class="output-video" controls></video>
+      <div class="output-actions">
+        <a class="btn btn-primary dl-link" download>⬇ Download MP4</a>
+        <button class="btn btn-ghost" onclick="location.reload()">+ New Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Job History ─── -->
+  <div class="card mt-lg">
+    <div class="card-header">
+      <span class="card-title">Recent Jobs</span>
+      <button class="btn btn-sm btn-ghost" onclick="loadJobs()">↻ Refresh</button>
+    </div>
+    <div class="job-list" id="job-list">
+      <p style="color:var(--text-sec);font-size:13px">Loading…</p>
+    </div>
+  </div>
+
+</main>
+</div><!-- end .app-main -->
+
+<div id="toast"></div>
+<script src="/js/avatar-studio.js"></script>
+<script>
+(async () => {
+  try {
+    const env = await (await fetch("/api/env-check")).json();
+    const keys = [
+      { key: "anthropic",  label: "Claude"  },
+      { key: "elevenlabs", label: "Scribe"  },
+      { key: "pexels",     label: "Pexels"  },
+      { key: "razorpay",   label: "Pay"     },
+    ];
+    document.getElementById("api-status").innerHTML = keys.map(k =>
+      `<span title="${k.label}: ${env[k.key] ? "✓ configured" : "⚠ not set in .env"}"
+        style="width:8px;height:8px;border-radius:50%;background:${env[k.key] ? "var(--success)" : "var(--error)"};display:inline-block;"></span>`
+    ).join("");
+  } catch {}
+})();
+</script>
+</body>
+</html>
