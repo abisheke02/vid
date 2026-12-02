@@ -13,9 +13,12 @@ const path = require("path");
 const fs = require("fs");
 const { execSync } = require("child_process");
 
+const ROOT = path.join(__dirname, "..");          // d:\reelnex\
+// Load .env before reading PORT so the port can be set there.
+require("dotenv").config({ path: path.join(ROOT, ".env") });
+
 const app = express();
 const PORT = process.env.PORT || 3001;
-const ROOT = path.join(__dirname, "..");          // d:\reelnex\
 const ASSETS_DIR = path.join(ROOT, "assets");
 const TEMPLATES_DIR = path.join(ROOT, "templates");
 const SCRIPTS_DIR = path.join(ROOT, "scripts");
